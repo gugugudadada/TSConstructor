@@ -21,4 +21,13 @@ export const DATASETS = [
     defaultBasis: 'tsne',
     taskHint: '五类心拍：可用多类作为跨类素材（演示"从不同旧类别取材"）',
   },
+  {
+    id: 'nppad',
+    name: 'NPPAD · LOCA',
+    short: 'NPPAD',
+    file: '/data/nppad/manifest.json',
+    loader: 'nppad',
+    defaultBasis: 'pca',
+    taskHint: 'LOCA 热段事故 · P/TAVG 单变量 · 构造池 severity 1–44、56–100',
+  },
 ];

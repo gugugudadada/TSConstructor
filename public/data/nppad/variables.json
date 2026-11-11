@@ -1,0 +1,19 @@
+{
+  "spec": "nppad-v1.0.0",
+  "items": [
+    {
+      "id": "P",
+      "name": "Press RCS",
+      "unit": "bar",
+      "officialLabel": "Press RCS (bar)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    },
+    {
+      "id": "TAVG",
+      "name": "Temp RCS average",
+      "unit": "°C",
+      "officialLabel": "Temp RCS average (°C)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    }
+  ]
+}

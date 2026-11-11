@@ -27,6 +27,15 @@ const baseId = computed(() => primaryBaseId());
 const baseSample = computed(() => (baseId.value ? sampleOf(baseId.value) : null));
 const L = computed(() => templateValues.value?.length || store.length);
 const baseVals = computed(() => run.value.stages?.[0]?.values ?? []);
+const nppadMeta = computed(() => store.dataset?.nppad ?? null);
+function timeLabel(i) {
+  const t = nppadMeta.value?.time?.[i];
+  return t == null ? `${i}` : `${t}`;
+}
+const timeAxisEnd = computed(() => {
+  const t = nppadMeta.value?.time?.[L.value - 1];
+  return t == null ? `${L.value - 1}` : `${t}s`;
+});
 
 const yDom = computed(() => {
   const all = [baseVals.value, ...(run.value.stages ?? []).map((s) => s.values), run.value.values];
@@ -263,7 +272,7 @@ onBeforeUnmount(() => { ro?.disconnect(); clearPreview(); });
           </template>
           <template v-for="t in xTicks" :key="`xt${t}`">
             <line :x1="X(t)" :x2="X(t)" :y1="VB_H - PAD.b" :y2="VB_H - PAD.b + 3" />
-            <text class="ci-axis" :x="X(t)" :y="VB_H - PAD.b + 13" text-anchor="middle">{{ t }}</text>
+            <text class="ci-axis" :x="X(t)" :y="VB_H - PAD.b + 13" text-anchor="middle">{{ timeLabel(t) }}</text>
           </template>
         </g>
         <path :d="pathOf(baseVals)" fill="none" stroke="#898781" stroke-width="1.2" vector-effect="non-scaling-stroke" />
@@ -311,14 +320,14 @@ onBeforeUnmount(() => { ro?.disconnect(); clearPreview(); });
           </g>
         </g>
         <line v-if="hover" :x1="X(hover.i)" :x2="X(hover.i)" :y1="PAD.t" :y2="VB_H - PAD.b" stroke="#898781" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
-        <text :x="VB_W - PAD.r" :y="VB_H - PAD.b - 5" class="ci-axis" text-anchor="end">t · 点 0–{{ L - 1 }}</text>
+        <text :x="VB_W - PAD.r" :y="VB_H - PAD.b - 5" class="ci-axis" text-anchor="end">t · 0–{{ timeAxisEnd }}</text>
       </svg>
       <div v-else class="load-msg">
         尚未指定「基源」——到副列素材架把某个样本标为 <b>基源</b>，工作模板就在它身上构造。
       </div>
       <SourceCorner v-if="!baseRunEmpty" />
       <div v-if="hover && !baseRunEmpty" class="ci-readout">
-        t={{ hover.i }} · 基源 <b>{{ fmtNum(hover.b) }}</b> → 模板 <b>{{ fmtNum(hover.v) }}</b>
+        t={{ nppadMeta ? `${timeLabel(hover.i)}s` : hover.i }} · 基源 <b>{{ fmtNum(hover.b) }}</b> → 模板 <b>{{ fmtNum(hover.v) }}</b>
       </div>
     </div>
     <div v-if="store.structureView.show && !baseRunEmpty" class="ci-struct-panel">

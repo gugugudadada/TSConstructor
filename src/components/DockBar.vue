@@ -1,7 +1,7 @@
 <script setup>
 /* Dock：横切层——数据集（会话边界）+ 目标类别摘要 + 素材/候选计数 + 撤销 + 记录 + 帮助。 */
 import { computed, ref } from 'vue';
-import { store, undo, undoDepth, exportCandidates, exportRecipe, importRecipeFile } from '../store.js';
+import { store, undo, undoDepth, exportCandidates, exportRecipe, importRecipeFile, setNppadVariable } from '../store.js';
 import { ui } from '../ui.js';
 import { DATASETS } from '../data/datasets.js';
 
@@ -12,6 +12,14 @@ const candidateTotal = computed(() => (store.batches.length
   ? store.batches.reduce((n, b) => n + (b.candidates?.length ?? 0), 0)
   : store.candidates.length));
 const hasOut = computed(() => candidateTotal.value > 0);
+const nppadVars = computed(() => store.nppad?.variables ?? []);
+const isNppad = computed(() => store.datasetId === 'nppad' && !!store.nppad);
+
+async function changeVariable(e) {
+  const id = e.target.value;
+  const r = await setNppadVariable(id);
+  if (!r.ok && !r.stale) e.target.value = store.nppad?.variableId ?? '';
+}
 
 function pickDataset(id) {
   if (id === store.datasetId) return;
@@ -62,6 +70,13 @@ async function onRecipeFile(e) {
     </span>
 
     <div class="meta">
+      <label v-if="isNppad" class="chip plain nppad-var" title="切换物理变量会清理旧编辑与候选，保留场景/目标/素材身份">
+        变量
+        <select :value="store.nppad.variableId" :disabled="store.nppad.loading" @change="changeVariable">
+          <option v-for="v in nppadVars" :key="v.id" :value="v.id">{{ v.name }} ({{ v.id }}) — {{ v.unit }}</option>
+        </select>
+        <span v-if="store.nppad.loading" class="hint">加载中…</span>
+      </label>
       <span class="chip plain">目标 {{ targetLabel }}</span>
       <span class="chip plain">素材 <b>{{ store.refs.length }}</b></span>
       <span class="chip plain">配料 <b>{{ store.steps.length }}</b></span>

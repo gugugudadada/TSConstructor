@@ -1,0 +1,702 @@
+{
+  "spec": "nppad-v1.0.0",
+  "datasetId": "nppad",
+  "datasetName": "NPPAD · LOCA",
+  "scenarioId": "LOCA",
+  "scenarioName": "Loss of Coolant Accident (Hot Leg)",
+  "time": {
+    "start": 0,
+    "end": 3000,
+    "step": 10,
+    "count": 301
+  },
+  "defaultVariable": "P",
+  "targetSeverity": 50,
+  "variables": {
+    "P": {
+      "id": "P",
+      "name": "Press RCS",
+      "unit": "bar",
+      "officialLabel": "Press RCS (bar)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    },
+    "TAVG": {
+      "id": "TAVG",
+      "name": "Temp RCS average",
+      "unit": "°C",
+      "officialLabel": "Temp RCS average (°C)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    }
+  },
+  "variableFiles": {
+    "P": "LOCA/P.json",
+    "TAVG": "LOCA/TAVG.json"
+  },
+  "samples": [
+    {
+      "id": "LOCA_001",
+      "severity": 1,
+      "sourceFile": "Operation_csv_data/LOCA/1.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_002",
+      "severity": 2,
+      "sourceFile": "Operation_csv_data/LOCA/2.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_003",
+      "severity": 3,
+      "sourceFile": "Operation_csv_data/LOCA/3.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_004",
+      "severity": 4,
+      "sourceFile": "Operation_csv_data/LOCA/4.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_005",
+      "severity": 5,
+      "sourceFile": "Operation_csv_data/LOCA/5.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_006",
+      "severity": 6,
+      "sourceFile": "Operation_csv_data/LOCA/6.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_007",
+      "severity": 7,
+      "sourceFile": "Operation_csv_data/LOCA/7.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_008",
+      "severity": 8,
+      "sourceFile": "Operation_csv_data/LOCA/8.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_009",
+      "severity": 9,
+      "sourceFile": "Operation_csv_data/LOCA/9.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_010",
+      "severity": 10,
+      "sourceFile": "Operation_csv_data/LOCA/10.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_011",
+      "severity": 11,
+      "sourceFile": "Operation_csv_data/LOCA/11.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_012",
+      "severity": 12,
+      "sourceFile": "Operation_csv_data/LOCA/12.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_013",
+      "severity": 13,
+      "sourceFile": "Operation_csv_data/LOCA/13.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_014",
+      "severity": 14,
+      "sourceFile": "Operation_csv_data/LOCA/14.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_015",
+      "severity": 15,
+      "sourceFile": "Operation_csv_data/LOCA/15.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_016",
+      "severity": 16,
+      "sourceFile": "Operation_csv_data/LOCA/16.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_017",
+      "severity": 17,
+      "sourceFile": "Operation_csv_data/LOCA/17.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_018",
+      "severity": 18,
+      "sourceFile": "Operation_csv_data/LOCA/18.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_019",
+      "severity": 19,
+      "sourceFile": "Operation_csv_data/LOCA/19.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_020",
+      "severity": 20,
+      "sourceFile": "Operation_csv_data/LOCA/20.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_021",
+      "severity": 21,
+      "sourceFile": "Operation_csv_data/LOCA/21.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_022",
+      "severity": 22,
+      "sourceFile": "Operation_csv_data/LOCA/22.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_023",
+      "severity": 23,
+      "sourceFile": "Operation_csv_data/LOCA/23.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_024",
+      "severity": 24,
+      "sourceFile": "Operation_csv_data/LOCA/24.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_025",
+      "severity": 25,
+      "sourceFile": "Operation_csv_data/LOCA/25.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_026",
+      "severity": 26,
+      "sourceFile": "Operation_csv_data/LOCA/26.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_027",
+      "severity": 27,
+      "sourceFile": "Operation_csv_data/LOCA/27.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_028",
+      "severity": 28,
+      "sourceFile": "Operation_csv_data/LOCA/28.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_029",
+      "severity": 29,
+      "sourceFile": "Operation_csv_data/LOCA/29.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_030",
+      "severity": 30,
+      "sourceFile": "Operation_csv_data/LOCA/30.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_031",
+      "severity": 31,
+      "sourceFile": "Operation_csv_data/LOCA/31.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_032",
+      "severity": 32,
+      "sourceFile": "Operation_csv_data/LOCA/32.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_033",
+      "severity": 33,
+      "sourceFile": "Operation_csv_data/LOCA/33.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_034",
+      "severity": 34,
+      "sourceFile": "Operation_csv_data/LOCA/34.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_035",
+      "severity": 35,
+      "sourceFile": "Operation_csv_data/LOCA/35.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_036",
+      "severity": 36,
+      "sourceFile": "Operation_csv_data/LOCA/36.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_037",
+      "severity": 37,
+      "sourceFile": "Operation_csv_data/LOCA/37.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_038",
+      "severity": 38,
+      "sourceFile": "Operation_csv_data/LOCA/38.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_039",
+      "severity": 39,
+      "sourceFile": "Operation_csv_data/LOCA/39.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_040",
+      "severity": 40,
+      "sourceFile": "Operation_csv_data/LOCA/40.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_041",
+      "severity": 41,
+      "sourceFile": "Operation_csv_data/LOCA/41.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_042",
+      "severity": 42,
+      "sourceFile": "Operation_csv_data/LOCA/42.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_043",
+      "severity": 43,
+      "sourceFile": "Operation_csv_data/LOCA/43.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_044",
+      "severity": 44,
+      "sourceFile": "Operation_csv_data/LOCA/44.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_056",
+      "severity": 56,
+      "sourceFile": "Operation_csv_data/LOCA/56.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_057",
+      "severity": 57,
+      "sourceFile": "Operation_csv_data/LOCA/57.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_058",
+      "severity": 58,
+      "sourceFile": "Operation_csv_data/LOCA/58.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_059",
+      "severity": 59,
+      "sourceFile": "Operation_csv_data/LOCA/59.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_060",
+      "severity": 60,
+      "sourceFile": "Operation_csv_data/LOCA/60.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_061",
+      "severity": 61,
+      "sourceFile": "Operation_csv_data/LOCA/61.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_062",
+      "severity": 62,
+      "sourceFile": "Operation_csv_data/LOCA/62.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_063",
+      "severity": 63,
+      "sourceFile": "Operation_csv_data/LOCA/63.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_064",
+      "severity": 64,
+      "sourceFile": "Operation_csv_data/LOCA/64.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_065",
+      "severity": 65,
+      "sourceFile": "Operation_csv_data/LOCA/65.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_066",
+      "severity": 66,
+      "sourceFile": "Operation_csv_data/LOCA/66.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_067",
+      "severity": 67,
+      "sourceFile": "Operation_csv_data/LOCA/67.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_068",
+      "severity": 68,
+      "sourceFile": "Operation_csv_data/LOCA/68.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_069",
+      "severity": 69,
+      "sourceFile": "Operation_csv_data/LOCA/69.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_070",
+      "severity": 70,
+      "sourceFile": "Operation_csv_data/LOCA/70.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_071",
+      "severity": 71,
+      "sourceFile": "Operation_csv_data/LOCA/71.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_072",
+      "severity": 72,
+      "sourceFile": "Operation_csv_data/LOCA/72.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_073",
+      "severity": 73,
+      "sourceFile": "Operation_csv_data/LOCA/73.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_074",
+      "severity": 74,
+      "sourceFile": "Operation_csv_data/LOCA/74.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_075",
+      "severity": 75,
+      "sourceFile": "Operation_csv_data/LOCA/75.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_076",
+      "severity": 76,
+      "sourceFile": "Operation_csv_data/LOCA/76.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_077",
+      "severity": 77,
+      "sourceFile": "Operation_csv_data/LOCA/77.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_078",
+      "severity": 78,
+      "sourceFile": "Operation_csv_data/LOCA/78.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_079",
+      "severity": 79,
+      "sourceFile": "Operation_csv_data/LOCA/79.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_080",
+      "severity": 80,
+      "sourceFile": "Operation_csv_data/LOCA/80.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_081",
+      "severity": 81,
+      "sourceFile": "Operation_csv_data/LOCA/81.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_082",
+      "severity": 82,
+      "sourceFile": "Operation_csv_data/LOCA/82.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_083",
+      "severity": 83,
+      "sourceFile": "Operation_csv_data/LOCA/83.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_084",
+      "severity": 84,
+      "sourceFile": "Operation_csv_data/LOCA/84.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_085",
+      "severity": 85,
+      "sourceFile": "Operation_csv_data/LOCA/85.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_086",
+      "severity": 86,
+      "sourceFile": "Operation_csv_data/LOCA/86.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_087",
+      "severity": 87,
+      "sourceFile": "Operation_csv_data/LOCA/87.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_088",
+      "severity": 88,
+      "sourceFile": "Operation_csv_data/LOCA/88.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_089",
+      "severity": 89,
+      "sourceFile": "Operation_csv_data/LOCA/89.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_090",
+      "severity": 90,
+      "sourceFile": "Operation_csv_data/LOCA/90.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_091",
+      "severity": 91,
+      "sourceFile": "Operation_csv_data/LOCA/91.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_092",
+      "severity": 92,
+      "sourceFile": "Operation_csv_data/LOCA/92.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_093",
+      "severity": 93,
+      "sourceFile": "Operation_csv_data/LOCA/93.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_094",
+      "severity": 94,
+      "sourceFile": "Operation_csv_data/LOCA/94.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_095",
+      "severity": 95,
+      "sourceFile": "Operation_csv_data/LOCA/95.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_096",
+      "severity": 96,
+      "sourceFile": "Operation_csv_data/LOCA/96.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_097",
+      "severity": 97,
+      "sourceFile": "Operation_csv_data/LOCA/97.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_098",
+      "severity": 98,
+      "sourceFile": "Operation_csv_data/LOCA/98.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_099",
+      "severity": 99,
+      "sourceFile": "Operation_csv_data/LOCA/99.csv",
+      "label": "LOCA"
+    },
+    {
+      "id": "LOCA_100",
+      "severity": 100,
+      "sourceFile": "Operation_csv_data/LOCA/100.csv",
+      "label": "LOCA"
+    }
+  ],
+  "counts": {
+    "constructionPool": 89,
+    "heldout": 11,
+    "totalLoca": 100
+  },
+  "constructionPool": {
+    "severities": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "count": 89
+  },
+  "heldout": {
+    "severities": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "count": 11,
+    "inBrowser": false
+  },
+  "source": {
+    "root": "Operation_csv_data/LOCA",
+    "readme": "README.md",
+    "paper": "Qi et al., Scientific Data 9:766 (2022), DOI 10.1038/s41597-022-01879-1"
+  },
+  "preprocessVersion": "nppad-v1.0.0",
+  "checksums": {
+    "P": "03a52fb56252896702533eda43f5e7a8841e67c169787937b3c7f2d88e56befa",
+    "TAVG": "60995ee9c51f835b78fbbe8531c04e3a03c48414b72af33a6bea86a7c62419ca"
+  },
+  "warnings": [
+    "held-out severity 45-55 is not included in this browser data package",
+    "raw time is preserved; 0 s is not assumed to be the accident injection time",
+    "only P and TAVG are preprocessed in this round"
+  ]
+}

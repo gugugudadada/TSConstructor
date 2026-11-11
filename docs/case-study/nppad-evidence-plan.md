@@ -20,8 +20,8 @@
 | 领域知识来源 | `docs/case-study/nppad-domain-knowledge.md` | 已完成 |
 | 需求映射 | `docs/case-study/nppad-requirements.md` | 已完成 |
 | Case protocol | `docs/case-study/nppad-case-protocol.md` | 已完成 |
-| 数据预处理配置 | `artifacts/nppad-case/preprocessing-config.json` | 待开发 |
-| 源集/held-out manifest | `artifacts/nppad-case/manifest.json` | 待开发 |
+| 数据预处理配置 | `public/data/nppad/manifest.json` + `scripts/nppad/preprocess.py` | 已实现（浏览器只含构造池） |
+| 源集/held-out manifest | `public/data/nppad/manifest.json`；held-out 只记录范围，不进入浏览器 | 已实现 |
 | Recipe 导出 | `artifacts/nppad-case/recipes/` | 待执行 |
 | 候选导出 | `artifacts/nppad-case/candidates/` | 待执行 |
 | 每轮操作日志 | `docs/case-study/nppad-case-log.md` | 待执行 |

@@ -23,6 +23,7 @@ import RecordDrawer from './components/RecordDrawer.vue';
 const baseId = computed(() => primaryBaseId());
 const baseCls = computed(() => classLabelOf(sampleOf(baseId.value)?.class));
 const stepNames = computed(() => store.steps.map((s) => stepLabel(s)).join(' → ') || '（空）');
+const nppadMeta = computed(() => store.dataset?.nppad ?? null);
 </script>
 
 <template>
@@ -61,6 +62,7 @@ const stepNames = computed(() => store.steps.map((s) => stepLabel(s)).join(' →
           <b v-if="baseId">基源 {{ baseId }}<span class="hint"> · 类 {{ baseCls }}</span></b>
           <b v-else class="hint">未指定基源</b>
           <span class="hint">配方：{{ stepNames }}</span>
+          <span v-if="nppadMeta" class="hint">{{ nppadMeta.scenarioId }} · {{ nppadMeta.variableName }} ({{ nppadMeta.unit }}) · {{ nppadMeta.timeMeta.start }}–{{ nppadMeta.timeMeta.end }}s</span>
           <span class="hint" style="margin-left:auto">目标：{{ store.target?.name ?? '—' }}</span>
           <button v-if="!baseId" class="btn sm" @click="ui.phase = 1">去副列取材 ▸</button>
         </div>

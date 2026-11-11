@@ -37,7 +37,10 @@ body input, body textarea, body select, body [contenteditable] { -webkit-user-se
 }
 .dock .brand { font-weight: 600; white-space: nowrap; }
 .dock .brand .sub { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 12px; }
-.dock .meta { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.dock .nppad-var { display: inline-flex; align-items: center; gap: 4px; }
+.nppad-var select { height: 19px; max-width: 230px; border: 1px solid var(--line); border-radius: 3px; font-size: 10.5px; background: #fff; color: var(--ink); }
+.nppad-var select:disabled { color: var(--muted); }
+.meta { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .chip {
   height: 26px; padding: 0 10px; border: 1px solid var(--line); background: var(--bg);
   border-radius: 13px; cursor: pointer; color: var(--ink); font-size: 12px;

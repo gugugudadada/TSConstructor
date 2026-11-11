@@ -4,13 +4,14 @@
 import { computed, watch, nextTick } from 'vue';
 import {
   store, listRows, setListSort, setCurrent, toggleChecked, clearChecked, commitCheckedToRack,
-  refsOf, sampleStats, classLabelOf, materialSamples,
+  refsOf, sampleStats, classLabelOf, materialSamples, sampleOf,
 } from '../store.js';
 import { ui } from '../ui.js';
 import SampleInstrument from './SampleInstrument.vue';
 
 const rows = computed(() => listRows());
 const total = computed(() => materialSamples().length);
+const nppadMeta = computed(() => store.dataset?.nppad ?? null);
 const roleText = (roles) => roles.map((r) => ({ base: '基源', segment: '片段', texture: '纹理' }[r])).join('＋');
 
 function spark(s) {
@@ -33,7 +34,10 @@ watch(() => store.currentId, async (id) => {
     <div class="dev-head">
       <b>样本列表</b>
       <span class="hint">{{ rows.length }} / {{ total }} 条素材{{ store.listClass ? `（已按类过滤）` : '' }}</span>
-      <span class="hint dev-sub">勾选后可成批加入素材架 · 班级角色可叠加</span>
+      <span class="hint dev-sub">
+        <template v-if="nppadMeta">{{ nppadMeta.scenarioId }} · {{ nppadMeta.variableName }} ({{ nppadMeta.unit }}) · {{ nppadMeta.timeMeta.start }}–{{ nppadMeta.timeMeta.end }}s · </template>
+        勾选后可成批加入素材架 · 班级角色可叠加
+      </span>
     </div>
     <div class="nl-bulk">
       <span class="hint">已勾选 <b>{{ store.checked.length }}</b></span>
@@ -50,6 +54,7 @@ watch(() => store.currentId, async (id) => {
             <th class="nl-id">ID</th>
             <th>波形</th>
             <th>类</th>
+            <th v-if="nppadMeta" title="NPPAD 文件名严重程度编码">Sev</th>
             <th title="逐点二阶差分绝对均值——高频扰动强度">
               粗糙度
               <span class="nl-sort"><button :class="{ on: isSort('roughness', 'asc') }" @click="setListSort('roughness', 'asc')">↑</button><button :class="{ on: isSort('roughness', 'desc') }" @click="setListSort('roughness', 'desc')">↓</button></span>
@@ -74,15 +79,16 @@ watch(() => store.currentId, async (id) => {
                 <svg viewBox="0 0 64 20" width="64" height="20" aria-hidden="true"><polyline :points="spark(s)" fill="none" stroke="#52514e" stroke-width="1" /></svg>
               </td>
               <td class="nl-num">{{ classLabelOf(s.class) }}</td>
+              <td v-if="nppadMeta" class="nl-num">{{ sampleOf(s.id)?.severity ?? '—' }}</td>
               <td class="nl-num">{{ (sampleStats(s.id)?.roughness ?? 0).toFixed(3) }}</td>
               <td class="nl-num">{{ (sampleStats(s.id)?.tailDrop ?? 0).toFixed(3) }}</td>
               <td class="nl-num" :title="refsOf(s.id) ? `素材架角色：${roleText(refsOf(s.id).roles)}` : ''">{{ refsOf(s.id) ? roleText(refsOf(s.id).roles) : '—' }}</td>
             </tr>
             <tr v-if="ui.inspectId === s.id" class="nl-expand">
-              <td colspan="7"><SampleInstrument :id="s.id" /></td>
+              <td :colspan="nppadMeta ? 8 : 7"><SampleInstrument :id="s.id" /></td>
             </tr>
           </template>
-          <tr v-if="!rows.length"><td colspan="7" class="hint" style="padding:10px">（无匹配样本）</td></tr>
+          <tr v-if="!rows.length"><td :colspan="nppadMeta ? 8 : 7" class="hint" style="padding:10px">（无匹配样本）</td></tr>
         </tbody>
       </table>
     </div>

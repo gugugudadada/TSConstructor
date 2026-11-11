@@ -8,6 +8,8 @@
 import { reactive, computed } from 'vue';
 import { buildDataset } from './data/loader.js';
 import { DATASETS } from './data/datasets.js';
+import { loadNppadDataset, loadNppadVariableDoc } from './data/nppad/index.js';
+import { buildNppadDataset } from './data/nppad/parser.js';
 import { pca2D } from './engine/pca.js';
 import { makeKnnTransform } from './engine/embed.js';
 import { yRangeOf, fmtNum } from './engine/metrics.js';
@@ -33,6 +35,7 @@ export const store = reactive({
   basis: null,
   basisMethod: 'pca',
   basisComputing: null,
+  nppad: null,             // {manifest, variables, variableId, loading, error}
 
   // ── 目标类别（任务 scope） ──
   target: null,            // null = 未设定；{ mode:'new'|'missing', key, name, desc }
@@ -99,6 +102,8 @@ let targetSeq = 0;
 let batchSeq = 0;
 
 let toastTimer = null;
+let nppadReqSeq = 0;
+let basisSeq = 0;
 export function toast(msg, ms = 2200) {
   store.toast = msg;
   clearTimeout(toastTimer);
@@ -130,25 +135,28 @@ let basisCache = new Map();
 export async function init(datasetId = DATASETS[0].id) {
   try {
     const meta = DATASETS.find((d) => d.id === datasetId) ?? DATASETS[0];
-    const res = await fetch(meta.file);
-    if (!res.ok) throw new Error(`数据加载失败 HTTP ${res.status}（${meta.file}）`);
-    const text = await res.text();
-    const ds = buildDataset(text, meta.name);
-    store.dataset = ds;
-    store.datasetId = meta.id;
-    store.datasetName = meta.name;
-    store.datasetHint = meta.taskHint ?? '';
-    store.length = ds.length;
-    sampleIndex = new Map(ds.samples.map((s, i) => [s.id, i]));
-    rawValues = new Map(ds.samples.map((s) => [s.id, s.values]));
-    statsCache = new Map();
-    classCentroidCache = new Map();
-    store.yRange = yRangeOf(ds.samples);
-    const b0 = pca2D(ds.samples);
-    b0.transform = b0.project;
-    store.basis = b0;
-    store.basisMethod = 'pca';
-    basisCache = new Map([['pca', b0]]);
+    let ds;
+    if (meta.loader === 'nppad') {
+      const loaded = await loadNppadDataset(meta);
+      ds = loaded.dataset;
+      store.nppad = {
+        manifest: loaded.manifest,
+        variablesDoc: loaded.variables,
+        variables: loaded.variables.items,
+        variableId: loaded.variableId,
+        base: loaded.base,
+        targetSeverity: loaded.manifest.targetSeverity ?? null,
+        loading: false,
+        error: null,
+      };
+    } else {
+      const res = await fetch(meta.file);
+      if (!res.ok) throw new Error(`数据加载失败 HTTP ${res.status}（${meta.file}）`);
+      const text = await res.text();
+      ds = buildDataset(text, meta.name);
+      store.nppad = null;
+    }
+    applyDataset(ds, meta);
     rec('session-init', `${ds.samples.length} 条 · ${ds.classes.length} 类 · ${meta.name} · 基底冻结（PCA 2D）`);
     store.customStructures = [];
     store.activeTarget = null;
@@ -161,12 +169,95 @@ export async function init(datasetId = DATASETS[0].id) {
   }
 }
 
+function applyDataset(ds, meta) {
+  store.dataset = ds;
+  store.datasetId = meta.id;
+  store.datasetName = ds.name ?? meta.name;
+  store.datasetHint = meta.taskHint ?? '';
+  store.length = ds.length;
+  sampleIndex = new Map(ds.samples.map((s, i) => [s.id, i]));
+  rawValues = new Map(ds.samples.map((s) => [s.id, s.values]));
+  statsCache = new Map();
+  classCentroidCache = new Map();
+  store.yRange = yRangeOf(ds.samples);
+  basisSeq += 1;
+  store.basisComputing = null;
+  const b0 = pca2D(ds.samples);
+  b0.transform = b0.project;
+  store.basis = b0;
+  store.basisMethod = 'pca';
+  basisCache = new Map([['pca', b0]]);
+  store.loadError = null;
+}
+
+/* 变量切换：保留数据集/场景/目标/规则/素材身份，清理数值相关的编辑状态。 */
+export async function setNppadVariable(variableId) {
+  const n = store.nppad;
+  if (!n?.manifest || store.datasetId !== 'nppad') return { ok: false, msg: '当前不是 NPPAD 数据集' };
+  if (!variableId || variableId === n.variableId) return { ok: false, msg: '变量未变化' };
+  if (!n.manifest.variableFiles?.[variableId]) return { ok: false, msg: `变量不可用：${variableId}` };
+  const seq = ++nppadReqSeq;
+  n.loading = true;
+  n.error = null;
+  try {
+    const doc = await loadNppadVariableDoc(n.manifest, variableId, n.base);
+    if (seq !== nppadReqSeq) return { ok: false, stale: true };
+    const ds = buildNppadDataset(n.manifest, n.variablesDoc, doc, variableId);
+    const keptRefs = store.refs.map((r) => ({ ...r, roles: [...r.roles], seg: r.seg ? [...r.seg] : null }));
+    const keptBase = store.activeBaseId;
+    const keptTarget = store.target;
+    const keptRules = store.rules; // 1112 main has no rules; kept if present in future
+    const keptCurrent = store.currentId;
+    applyDataset(ds, { id: 'nppad', name: ds.name, taskHint: store.datasetHint });
+    store.refs = keptRefs;
+    store.activeBaseId = keptBase;
+    store.target = keptTarget;
+    if (keptRules !== undefined) store.rules = keptRules;
+    store.nppad = { ...n, variableId, loading: false, error: null };
+    store.currentId = keptCurrent && sampleIndex.has(keptCurrent) ? keptCurrent : ds.samples[0]?.id ?? null;
+    resetWorkspaceForVariableSwitch();
+    rec('nppad', `切换变量 → ${variableId}（${doc.variableName ?? variableId}）`);
+    toast(`已切换变量：${doc.variableName ?? variableId} ${doc.unit ? `(${doc.unit})` : ''}；已清理旧编辑状态`, 3200);
+    return { ok: true, variableId };
+  } catch (e) {
+    if (seq === nppadReqSeq) {
+      n.error = String(e?.message ?? e);
+      n.loading = false;
+      toast(`变量切换失败：${n.error}`, 3600);
+    }
+    return { ok: false, msg: String(e?.message ?? e) };
+  }
+}
+
+function resetWorkspaceForVariableSwitch() {
+  store.steps = [];
+  store.selectedStepId = null;
+  store.regions = [];
+  store.selectedRegionId = null;
+  store.customStructures = [];
+  store.activeTarget = null;
+  store.previewOp = null;
+  store.candidates = [];
+  store.batches = [];
+  store.lastBatch = null;
+  store.selectedCandidateId = null;
+  store.recipeVersion += 1;
+  store.checked = [];
+  store.structureView.selectedId = null;
+  store.listClass = null;
+  undoStack.length = 0;
+  store.undoVersion += 1;
+  basisSeq += 1;
+  if (store.rules) for (const r of store.rules) r.mappedStepIds = [];
+}
+
 function applyBasis(basis, method) {
   store.basis = basis;
   store.basisMethod = method;
 }
 export function setBasisMethod(m) {
   if (!store.dataset || store.basisComputing || m === store.basisMethod) return;
+  const req = ++basisSeq;
   if (basisCache.has(m)) { applyBasis(basisCache.get(m), m); rec('basis', `投影 → ${m}（缓存）`); return; }
   if (m === 'pca') {
     const b = pca2D(store.dataset.samples);
@@ -183,6 +274,7 @@ export function setBasisMethod(m) {
   const worker = new Worker(new URL('./workers/embed.worker.js', import.meta.url), { type: 'module' });
   worker.onmessage = (e) => {
     const d = e.data;
+    if (req !== basisSeq) { worker.terminate(); return; }
     if (d.type === 'progress') { if (store.basisComputing) store.basisComputing = { method: m, pct: d.pct }; return; }
     worker.terminate();
     store.basisComputing = null;
@@ -193,7 +285,7 @@ export function setBasisMethod(m) {
       rec('basis', `投影 → ${m}（n=${d.summary?.n ?? n}）`);
     } else toast(`投影计算失败：${d.message ?? '未知错误'}`);
   };
-  worker.onerror = (err) => { if (store.basisComputing) { store.basisComputing = null; worker.terminate(); toast(`投影计算失败：${err.message ?? 'Worker 错误'}`); } };
+  worker.onerror = (err) => { if (req === basisSeq && store.basisComputing) { store.basisComputing = null; worker.terminate(); toast(`投影计算失败：${err.message ?? 'Worker 错误'}`); } };
   worker.postMessage({ method: m, values, n, L, seed: 42 });
 }
 
@@ -914,8 +1006,36 @@ export function selectCandidate(id) { store.selectedCandidateId = id; }
 
 /* ═══════════ 导出 ═══════════ */
 
+function nppadExportMeta(sourceIds = []) {
+  const n = store.dataset?.nppad;
+  if (!n) return null;
+  const ids = [...new Set(sourceIds.filter(Boolean))];
+  const severities = [...new Set(ids.map((id) => sampleOf(id)?.severity).filter((v) => v != null))].sort((a, b) => a - b);
+  return {
+    datasetId: 'nppad',
+    scenarioId: n.scenarioId,
+    variableId: n.variableId,
+    variableName: n.variableName,
+    unit: n.unit,
+    sourceSampleIds: ids,
+    sourceSeverities: severities,
+    targetSeverity: store.nppad?.targetSeverity ?? n.targetSeverity ?? null,
+    targetSeverityNote: 'researcher-defined construction target; not the candidate simulated severity',
+    timeMapping: { ...n.timeMeta },
+    preprocessVersion: n.preprocessVersion,
+  };
+}
+
+function candidateSourceIds(c) {
+  const ids = new Set();
+  if (c?.baseId) ids.add(c.baseId);
+  for (const s of c?.steps ?? []) if (s?.source) ids.add(s.source);
+  return [...ids];
+}
+
 export function exportCandidates() {
   const ty = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+  const np = nppadExportMeta(store.refs.map((r) => r.sampleId));
   const payload = {
     exportSpec: 'tsc2-candidates-v1.0.0',
     exportedAt: new Date().toISOString(),
@@ -931,11 +1051,15 @@ export function exportCandidates() {
     },
     axes: { ...store.axes },
     variationSpec: VARIATION_SPEC_VERSION,
+    nppad: np,
+    targetSeverity: np?.targetSeverity ?? null,
     batch: store.lastBatch,
     candidates: store.candidates.map((c) => ({
       id: c.id, baseId: c.baseId, seed: c.seed, noiseSeed: c.noiseSeed,
       values: c.values, tags: c.tags,
       steps: c.steps,
+      sourceSampleIds: candidateSourceIds(c),
+      sourceSeverities: [...new Set(candidateSourceIds(c).map((id) => sampleOf(id)?.severity).filter((v) => v != null))],
     })),
   };
   downloadJson(`tsc2-candidates-${store.target?.mode ?? 'task'}-${ty}.json`, payload);
@@ -951,6 +1075,7 @@ export function exportAllBatches() {
   for (const b of batches) for (const c of b.candidates ?? []) all.push(c);
   if (!all.length) { toast('还没有候选可导出'); return; }
   const ty = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+  const np = nppadExportMeta(store.refs.map((r) => r.sampleId));
   const payload = {
     exportSpec: 'tsc2-candidates-all-v1.0.0',
     exportedAt: new Date().toISOString(),
@@ -961,6 +1086,8 @@ export function exportAllBatches() {
     target: { ...store.target, version: store.targetVersion },
     axes: { ...store.axes },
     variationSpec: VARIATION_SPEC_VERSION,
+    nppad: np,
+    targetSeverity: np?.targetSeverity ?? null,
     counts: { batches: batches.length, candidates: all.length },
     batches: batches.map(({ candidates, ...meta }) => meta),
     candidates: all.map((c) => ({
@@ -968,6 +1095,8 @@ export function exportAllBatches() {
       label: c.label ?? store.target?.key ?? 'target',
       values: c.values, seed: c.seed, noiseSeed: c.noiseSeed,
       steps: c.steps, tags: c.tags,
+      sourceSampleIds: candidateSourceIds(c),
+      sourceSeverities: [...new Set(candidateSourceIds(c).map((id) => sampleOf(id)?.severity).filter((v) => v != null))],
       recipeVersion: c.recipeVersion, spec: c.spec,
     })),
   };
@@ -977,6 +1106,7 @@ export function exportAllBatches() {
 }
 
 export function exportRecipe() {
+  const np = nppadExportMeta(store.refs.map((r) => r.sampleId));
   const payload = {
     exportSpec: 'tsc2-recipe-v1.0.0',
     exportedAt: new Date().toISOString(),
@@ -984,6 +1114,8 @@ export function exportRecipe() {
     target: { ...store.target, version: store.targetVersion },
     recipe: { version: store.recipeVersion, spec: RECIPE_SPEC_VERSION, steps: JSON.parse(JSON.stringify(store.steps)) },
     axes: { ...store.axes },
+    nppad: np,
+    targetSeverity: np?.targetSeverity ?? null,
     inventory: {
       baseIds: baseRefs().map((r) => r.sampleId),
       segmentIds: segmentRefs().map((r) => r.sampleId),

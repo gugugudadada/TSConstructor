@@ -10,6 +10,11 @@ const svgEl = ref(null);
 
 const sid = computed(() => props.id ?? store.currentId);
 const sample = computed(() => (sid.value ? sampleOf(sid.value) : null));
+const nppadMeta = computed(() => store.dataset?.nppad ?? null);
+function timeOf(i) {
+  const t = nppadMeta.value?.time?.[i];
+  return t == null ? String(i) : `${t}s`;
+}
 const clsLabel = computed(() => {
   const c = store.dataset?.classes.find((x) => x.key === sample.value?.class);
   return c ? c.label : '—';
@@ -86,7 +91,11 @@ function onSvgMove(e) {
 <template>
   <div class="si-inline">
     <div class="si-inline-head">
-      <span v-if="sample"><b>{{ sample.id }}</b> · 类 {{ clsLabel }} · {{ sample.values.length }} 点</span>
+      <span v-if="sample">
+        <b>{{ sample.id }}</b> · 类 {{ clsLabel }}
+        <template v-if="nppadMeta"> · {{ nppadMeta.scenarioId }} · {{ nppadMeta.variableName }} ({{ nppadMeta.unit }}) · Sev {{ sample.severity ?? '—' }} · {{ nppadMeta.timeMeta.start }}–{{ nppadMeta.timeMeta.end }}s</template>
+        · {{ sample.values.length }} 点
+      </span>
       <span v-else class="hint">未选择样本</span>
       <span class="hint">类内参照 = 10–90 带 / IQR 带 / 中位线 · 悬停 = 切片对照</span>
     </div>
@@ -97,7 +106,7 @@ function onSvgMove(e) {
       <polyline v-if="sample" :points="pathOf(sample.values)" fill="none" stroke="#2a78d6" stroke-width="2" vector-effect="non-scaling-stroke" />
       <line v-if="hoverT != null" :x1="X(hoverT)" :x2="X(hoverT)" :y1="PAD.t" :y2="VB_H - PAD.b" stroke="#898781" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
       <circle v-if="hoverT != null && sample" :cx="X(hoverT)" :cy="Y(sample.values[hoverT])" r="3" fill="#2a78d6" stroke="#ffffff" stroke-width="1.5" />
-      <text :x="PAD.l" :y="VB_H - 5" class="si-axis">t 0–{{ band.L - 1 }}</text>
+      <text :x="PAD.l" :y="VB_H - 5" class="si-axis">t 0–{{ timeOf(band.L - 1) }}</text>
       <text :x="PAD.l - 6" :y="PAD.t + 8" class="si-axis" text-anchor="end">{{ yDom.max.toFixed(1) }}</text>
       <text :x="PAD.l - 6" :y="VB_H - PAD.b" class="si-axis" text-anchor="end">{{ yDom.min.toFixed(1) }}</text>
       <g v-if="slice">
@@ -106,7 +115,7 @@ function onSvgMove(e) {
           <title>{{ `值区间样本数 ${b.n}` }}</title>
         </rect>
         <line v-if="sample" :x1="SLICE_X - 2" :x2="SLICE_X + SLICE_W + 2" :y1="Y(sample.values[slice.t])" :y2="Y(sample.values[slice.t])" stroke="#2a78d6" stroke-width="2" vector-effect="non-scaling-stroke" />
-        <text :x="SLICE_X" :y="VB_H - 5" class="si-axis">t={{ slice.t }} · 类内 {{ slice.n }} 条</text>
+        <text :x="SLICE_X" :y="VB_H - 5" class="si-axis">t={{ timeOf(slice.t) }} · 类内 {{ slice.n }} 条</text>
       </g>
     </svg>
   </div>

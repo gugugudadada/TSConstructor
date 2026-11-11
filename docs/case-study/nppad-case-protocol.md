@@ -1,6 +1,7 @@
 # NPPAD Case Study Protocol（第一轮）
 
-> 状态：**方案设计，未执行真实案例**。  
+> 状态：**方案设计 + NPPAD Adapter 已接入；未执行真实案例**。  
+> 数据接入：`docs/research/nppad-adapter-design.md`、`docs/research/nppad-preprocessing.md`。
 > 该 protocol 是研究者提出的分析计划，不是已完成的实验；没有伪造专家访谈或实验结果。  
 > 数据审计：`docs/research/nppad-data-audit.md`；领域知识：`docs/case-study/nppad-domain-knowledge.md`。
 
