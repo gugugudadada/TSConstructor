@@ -23,6 +23,11 @@ pnpm-debug.log*
 coverage/
 *.tsbuildinfo
 
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
 # Local exports / generated artifacts
 exports/
 artifacts/
