@@ -105,7 +105,7 @@ scripts/              Wafer 评估与测试脚本
 docs/                 系统说明
 ```
 
-更完整的交互说明见 [`docs/current-system-guide.md`](docs/current-system-guide.md)。
+更完整的系统说明见 [`docs/system-comprehensive-guide.md`](docs/system-comprehensive-guide.md)。旧版系统说明与早期 IDEA 文档已归档到 [`docs/archive/`](docs/archive/)。
 
 ## 常见问题
 
