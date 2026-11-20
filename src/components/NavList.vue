@@ -35,8 +35,7 @@ watch(() => store.currentId, async (id) => {
       <b>样本列表</b>
       <span class="hint">{{ rows.length }} / {{ total }} 条素材{{ store.listClass ? `（已按类过滤）` : '' }}</span>
       <span class="hint dev-sub">
-        <template v-if="nppadMeta">{{ nppadMeta.scenarioId }} · {{ nppadMeta.variableName }} ({{ nppadMeta.unit }}) · {{ nppadMeta.timeMeta.start }}–{{ nppadMeta.timeMeta.end }}s · </template>
-        勾选后可成批加入素材架 · 班级角色可叠加
+        <template v-if="nppadMeta">{{ nppadMeta.scenarioId }} · {{ nppadMeta.variableName }} ({{ nppadMeta.unit }}) · {{ nppadMeta.timeMeta.start }}–{{ nppadMeta.timeMeta.end }}s</template>
       </span>
     </div>
     <div class="nl-bulk">

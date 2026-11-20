@@ -1,0 +1,12 @@
+{
+  "spec": "case1118-v1.0.0",
+  "items": [
+    {
+      "id": "SCMA",
+      "name": "Temp Loop A subcooling margin",
+      "unit": "°C",
+      "officialLabel": "Temp Loop A subcooling margin (°C)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    }
+  ]
+}

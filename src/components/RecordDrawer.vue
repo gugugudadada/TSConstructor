@@ -20,7 +20,6 @@ const TITLES = { records: '记录 / 留痕', help: '帮助 · 帧与契约' };
     </div>
     <div class="drawer-body">
       <template v-if="ui.drawer === 'records'">
-        <p class="hint">每一次动作都显式留痕（含目标类别版本）；过滤只作用呈现。</p>
         <div class="rec-filters">
           <span class="rf-group">
             <button v-for="f in FAMS" :key="f" class="rec-chip" :class="{ on: ui.recFilter === f }" @click="ui.recFilter = f">{{ f }}</button>

@@ -24,6 +24,7 @@
 | 源集/held-out manifest | `public/data/nppad/manifest.json`；held-out 只记录范围，不进入浏览器 | 已实现 |
 | Recipe 导出 | `artifacts/nppad-case/recipes/` | 待执行 |
 | 候选导出 | `artifacts/nppad-case/candidates/` | 待执行 |
+| 冻结记录（SHA-256/时间戳/checksum） | `docs/case-study/nppad-case-log.md` 冻结点小节 + `artifacts/nppad-case/manifest.json` | 待执行 |
 | 每轮操作日志 | `docs/case-study/nppad-case-log.md` | 待执行 |
 | 截图 | `artifacts/nppad-case/screenshots/` | 待执行 |
 | 对照指标 | `artifacts/nppad-case/evaluation.json` | 待执行 |
@@ -54,13 +55,16 @@
 - 候选导出（values、recipe、base ID、time mapping）。
 - 操作日志与截图文件名。
 
-## 5. 评价指标（仅离线）
+## 5. 评价指标（仅离线，须与 `scripts/nppad/evaluate-heldout.py` 实际支持对齐）
 
 - RMSE / MAE（P，bar，0–3000 s）。
-- DTW 距离（窗口参数固定并记录）。
-- 初始基线差、末端差、最小值差、最小值时刻差。
+- bias、最大绝对误差。
+- 初始基线差、末端差、最小值差；0/500/1000/1500/2000/2500/3000 s 检查点误差。
+- severity 45/55 中点线性基线（linearBaseline）作对照。
+- DTW **本轮不评估**（脚本未实现，见 `docs/review/20261113-current-audit.md` D-05），证据口径不含 DTW。
 - 人工审阅：是否出现不自然接缝、是否保持单调/转折结构、是否可由步骤解释。
 - 不把上述指标做成产品评分/自动裁决模块。
+- **评估纪律**：仅冻结后运行（见 protocol §7.1）；主候选选择规则先于评估写入 case log；附全批指标表防 cherry-pick。
 
 ## 6. 外部核验计划
 

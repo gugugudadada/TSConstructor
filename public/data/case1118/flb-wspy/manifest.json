@@ -1,0 +1,1868 @@
+{
+  "spec": "case1118-v1.0.0",
+  "datasetId": "nppad",
+  "datasetName": "NPPAD · flb-wspy",
+  "scenarioId": "MULTI",
+  "scenarioName": "Multi-scenario actuator study",
+  "scenarios": [
+    {
+      "id": "FLB",
+      "name": "Feedwater Line Break",
+      "count": 99,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    },
+    {
+      "id": "RW",
+      "name": "Rod Withdrawal",
+      "count": 100,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    },
+    {
+      "id": "LR",
+      "name": "Load Rejection",
+      "count": 99,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    }
+  ],
+  "time": {
+    "start": 0,
+    "end": 1500,
+    "step": 10,
+    "count": 151
+  },
+  "defaultVariable": "WSPY",
+  "targetSeverity": 80,
+  "targetScenario": "FLB",
+  "variables": {
+    "WSPY": {
+      "id": "WSPY",
+      "name": "Flow Pressurizer spray",
+      "unit": "t/hr",
+      "officialLabel": "Flow Pressurizer spray (t/hr)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    }
+  },
+  "variableFiles": {
+    "WSPY": "WSPY.json"
+  },
+  "samples": [
+    {
+      "id": "FLB_001",
+      "scenarioId": "FLB",
+      "severity": 1,
+      "sourceFile": "Operation_csv_data/FLB/1.csv"
+    },
+    {
+      "id": "FLB_002",
+      "scenarioId": "FLB",
+      "severity": 2,
+      "sourceFile": "Operation_csv_data/FLB/2.csv"
+    },
+    {
+      "id": "FLB_003",
+      "scenarioId": "FLB",
+      "severity": 3,
+      "sourceFile": "Operation_csv_data/FLB/3.csv"
+    },
+    {
+      "id": "FLB_004",
+      "scenarioId": "FLB",
+      "severity": 4,
+      "sourceFile": "Operation_csv_data/FLB/4.csv"
+    },
+    {
+      "id": "FLB_005",
+      "scenarioId": "FLB",
+      "severity": 5,
+      "sourceFile": "Operation_csv_data/FLB/5.csv"
+    },
+    {
+      "id": "FLB_006",
+      "scenarioId": "FLB",
+      "severity": 6,
+      "sourceFile": "Operation_csv_data/FLB/6.csv"
+    },
+    {
+      "id": "FLB_007",
+      "scenarioId": "FLB",
+      "severity": 7,
+      "sourceFile": "Operation_csv_data/FLB/7.csv"
+    },
+    {
+      "id": "FLB_008",
+      "scenarioId": "FLB",
+      "severity": 8,
+      "sourceFile": "Operation_csv_data/FLB/8.csv"
+    },
+    {
+      "id": "FLB_009",
+      "scenarioId": "FLB",
+      "severity": 9,
+      "sourceFile": "Operation_csv_data/FLB/9.csv"
+    },
+    {
+      "id": "FLB_010",
+      "scenarioId": "FLB",
+      "severity": 10,
+      "sourceFile": "Operation_csv_data/FLB/10.csv"
+    },
+    {
+      "id": "FLB_011",
+      "scenarioId": "FLB",
+      "severity": 11,
+      "sourceFile": "Operation_csv_data/FLB/11.csv"
+    },
+    {
+      "id": "FLB_012",
+      "scenarioId": "FLB",
+      "severity": 12,
+      "sourceFile": "Operation_csv_data/FLB/12.csv"
+    },
+    {
+      "id": "FLB_013",
+      "scenarioId": "FLB",
+      "severity": 13,
+      "sourceFile": "Operation_csv_data/FLB/13.csv"
+    },
+    {
+      "id": "FLB_014",
+      "scenarioId": "FLB",
+      "severity": 14,
+      "sourceFile": "Operation_csv_data/FLB/14.csv"
+    },
+    {
+      "id": "FLB_015",
+      "scenarioId": "FLB",
+      "severity": 15,
+      "sourceFile": "Operation_csv_data/FLB/15.csv"
+    },
+    {
+      "id": "FLB_016",
+      "scenarioId": "FLB",
+      "severity": 16,
+      "sourceFile": "Operation_csv_data/FLB/16.csv"
+    },
+    {
+      "id": "FLB_017",
+      "scenarioId": "FLB",
+      "severity": 17,
+      "sourceFile": "Operation_csv_data/FLB/17.csv"
+    },
+    {
+      "id": "FLB_018",
+      "scenarioId": "FLB",
+      "severity": 18,
+      "sourceFile": "Operation_csv_data/FLB/18.csv"
+    },
+    {
+      "id": "FLB_019",
+      "scenarioId": "FLB",
+      "severity": 19,
+      "sourceFile": "Operation_csv_data/FLB/19.csv"
+    },
+    {
+      "id": "FLB_020",
+      "scenarioId": "FLB",
+      "severity": 20,
+      "sourceFile": "Operation_csv_data/FLB/20.csv"
+    },
+    {
+      "id": "FLB_021",
+      "scenarioId": "FLB",
+      "severity": 21,
+      "sourceFile": "Operation_csv_data/FLB/21.csv"
+    },
+    {
+      "id": "FLB_022",
+      "scenarioId": "FLB",
+      "severity": 22,
+      "sourceFile": "Operation_csv_data/FLB/22.csv"
+    },
+    {
+      "id": "FLB_023",
+      "scenarioId": "FLB",
+      "severity": 23,
+      "sourceFile": "Operation_csv_data/FLB/23.csv"
+    },
+    {
+      "id": "FLB_024",
+      "scenarioId": "FLB",
+      "severity": 24,
+      "sourceFile": "Operation_csv_data/FLB/24.csv"
+    },
+    {
+      "id": "FLB_025",
+      "scenarioId": "FLB",
+      "severity": 25,
+      "sourceFile": "Operation_csv_data/FLB/25.csv"
+    },
+    {
+      "id": "FLB_026",
+      "scenarioId": "FLB",
+      "severity": 26,
+      "sourceFile": "Operation_csv_data/FLB/26.csv"
+    },
+    {
+      "id": "FLB_027",
+      "scenarioId": "FLB",
+      "severity": 27,
+      "sourceFile": "Operation_csv_data/FLB/27.csv"
+    },
+    {
+      "id": "FLB_028",
+      "scenarioId": "FLB",
+      "severity": 28,
+      "sourceFile": "Operation_csv_data/FLB/28.csv"
+    },
+    {
+      "id": "FLB_029",
+      "scenarioId": "FLB",
+      "severity": 29,
+      "sourceFile": "Operation_csv_data/FLB/29.csv"
+    },
+    {
+      "id": "FLB_030",
+      "scenarioId": "FLB",
+      "severity": 30,
+      "sourceFile": "Operation_csv_data/FLB/30.csv"
+    },
+    {
+      "id": "FLB_031",
+      "scenarioId": "FLB",
+      "severity": 31,
+      "sourceFile": "Operation_csv_data/FLB/31.csv"
+    },
+    {
+      "id": "FLB_032",
+      "scenarioId": "FLB",
+      "severity": 32,
+      "sourceFile": "Operation_csv_data/FLB/32.csv"
+    },
+    {
+      "id": "FLB_033",
+      "scenarioId": "FLB",
+      "severity": 33,
+      "sourceFile": "Operation_csv_data/FLB/33.csv"
+    },
+    {
+      "id": "FLB_034",
+      "scenarioId": "FLB",
+      "severity": 34,
+      "sourceFile": "Operation_csv_data/FLB/34.csv"
+    },
+    {
+      "id": "FLB_035",
+      "scenarioId": "FLB",
+      "severity": 35,
+      "sourceFile": "Operation_csv_data/FLB/35.csv"
+    },
+    {
+      "id": "FLB_036",
+      "scenarioId": "FLB",
+      "severity": 36,
+      "sourceFile": "Operation_csv_data/FLB/36.csv"
+    },
+    {
+      "id": "FLB_037",
+      "scenarioId": "FLB",
+      "severity": 37,
+      "sourceFile": "Operation_csv_data/FLB/37.csv"
+    },
+    {
+      "id": "FLB_038",
+      "scenarioId": "FLB",
+      "severity": 38,
+      "sourceFile": "Operation_csv_data/FLB/38.csv"
+    },
+    {
+      "id": "FLB_039",
+      "scenarioId": "FLB",
+      "severity": 39,
+      "sourceFile": "Operation_csv_data/FLB/39.csv"
+    },
+    {
+      "id": "FLB_040",
+      "scenarioId": "FLB",
+      "severity": 40,
+      "sourceFile": "Operation_csv_data/FLB/40.csv"
+    },
+    {
+      "id": "FLB_041",
+      "scenarioId": "FLB",
+      "severity": 41,
+      "sourceFile": "Operation_csv_data/FLB/41.csv"
+    },
+    {
+      "id": "FLB_042",
+      "scenarioId": "FLB",
+      "severity": 42,
+      "sourceFile": "Operation_csv_data/FLB/42.csv"
+    },
+    {
+      "id": "FLB_043",
+      "scenarioId": "FLB",
+      "severity": 43,
+      "sourceFile": "Operation_csv_data/FLB/43.csv"
+    },
+    {
+      "id": "FLB_044",
+      "scenarioId": "FLB",
+      "severity": 44,
+      "sourceFile": "Operation_csv_data/FLB/44.csv"
+    },
+    {
+      "id": "FLB_045",
+      "scenarioId": "FLB",
+      "severity": 45,
+      "sourceFile": "Operation_csv_data/FLB/45.csv"
+    },
+    {
+      "id": "FLB_046",
+      "scenarioId": "FLB",
+      "severity": 46,
+      "sourceFile": "Operation_csv_data/FLB/46.csv"
+    },
+    {
+      "id": "FLB_047",
+      "scenarioId": "FLB",
+      "severity": 47,
+      "sourceFile": "Operation_csv_data/FLB/47.csv"
+    },
+    {
+      "id": "FLB_048",
+      "scenarioId": "FLB",
+      "severity": 48,
+      "sourceFile": "Operation_csv_data/FLB/48.csv"
+    },
+    {
+      "id": "FLB_049",
+      "scenarioId": "FLB",
+      "severity": 49,
+      "sourceFile": "Operation_csv_data/FLB/49.csv"
+    },
+    {
+      "id": "FLB_050",
+      "scenarioId": "FLB",
+      "severity": 50,
+      "sourceFile": "Operation_csv_data/FLB/50.csv"
+    },
+    {
+      "id": "FLB_051",
+      "scenarioId": "FLB",
+      "severity": 51,
+      "sourceFile": "Operation_csv_data/FLB/51.csv"
+    },
+    {
+      "id": "FLB_052",
+      "scenarioId": "FLB",
+      "severity": 52,
+      "sourceFile": "Operation_csv_data/FLB/52.csv"
+    },
+    {
+      "id": "FLB_053",
+      "scenarioId": "FLB",
+      "severity": 53,
+      "sourceFile": "Operation_csv_data/FLB/53.csv"
+    },
+    {
+      "id": "FLB_054",
+      "scenarioId": "FLB",
+      "severity": 54,
+      "sourceFile": "Operation_csv_data/FLB/54.csv"
+    },
+    {
+      "id": "FLB_055",
+      "scenarioId": "FLB",
+      "severity": 55,
+      "sourceFile": "Operation_csv_data/FLB/55.csv"
+    },
+    {
+      "id": "FLB_056",
+      "scenarioId": "FLB",
+      "severity": 56,
+      "sourceFile": "Operation_csv_data/FLB/56.csv"
+    },
+    {
+      "id": "FLB_057",
+      "scenarioId": "FLB",
+      "severity": 57,
+      "sourceFile": "Operation_csv_data/FLB/57.csv"
+    },
+    {
+      "id": "FLB_058",
+      "scenarioId": "FLB",
+      "severity": 58,
+      "sourceFile": "Operation_csv_data/FLB/58.csv"
+    },
+    {
+      "id": "FLB_059",
+      "scenarioId": "FLB",
+      "severity": 59,
+      "sourceFile": "Operation_csv_data/FLB/59.csv"
+    },
+    {
+      "id": "FLB_060",
+      "scenarioId": "FLB",
+      "severity": 60,
+      "sourceFile": "Operation_csv_data/FLB/60.csv"
+    },
+    {
+      "id": "FLB_061",
+      "scenarioId": "FLB",
+      "severity": 61,
+      "sourceFile": "Operation_csv_data/FLB/61.csv"
+    },
+    {
+      "id": "FLB_062",
+      "scenarioId": "FLB",
+      "severity": 62,
+      "sourceFile": "Operation_csv_data/FLB/62.csv"
+    },
+    {
+      "id": "FLB_063",
+      "scenarioId": "FLB",
+      "severity": 63,
+      "sourceFile": "Operation_csv_data/FLB/63.csv"
+    },
+    {
+      "id": "FLB_064",
+      "scenarioId": "FLB",
+      "severity": 64,
+      "sourceFile": "Operation_csv_data/FLB/64.csv"
+    },
+    {
+      "id": "FLB_065",
+      "scenarioId": "FLB",
+      "severity": 65,
+      "sourceFile": "Operation_csv_data/FLB/65.csv"
+    },
+    {
+      "id": "FLB_066",
+      "scenarioId": "FLB",
+      "severity": 66,
+      "sourceFile": "Operation_csv_data/FLB/66.csv"
+    },
+    {
+      "id": "FLB_067",
+      "scenarioId": "FLB",
+      "severity": 67,
+      "sourceFile": "Operation_csv_data/FLB/67.csv"
+    },
+    {
+      "id": "FLB_068",
+      "scenarioId": "FLB",
+      "severity": 68,
+      "sourceFile": "Operation_csv_data/FLB/68.csv"
+    },
+    {
+      "id": "FLB_069",
+      "scenarioId": "FLB",
+      "severity": 69,
+      "sourceFile": "Operation_csv_data/FLB/69.csv"
+    },
+    {
+      "id": "FLB_070",
+      "scenarioId": "FLB",
+      "severity": 70,
+      "sourceFile": "Operation_csv_data/FLB/70.csv"
+    },
+    {
+      "id": "FLB_071",
+      "scenarioId": "FLB",
+      "severity": 71,
+      "sourceFile": "Operation_csv_data/FLB/71.csv"
+    },
+    {
+      "id": "FLB_072",
+      "scenarioId": "FLB",
+      "severity": 72,
+      "sourceFile": "Operation_csv_data/FLB/72.csv"
+    },
+    {
+      "id": "FLB_073",
+      "scenarioId": "FLB",
+      "severity": 73,
+      "sourceFile": "Operation_csv_data/FLB/73.csv"
+    },
+    {
+      "id": "FLB_074",
+      "scenarioId": "FLB",
+      "severity": 74,
+      "sourceFile": "Operation_csv_data/FLB/74.csv"
+    },
+    {
+      "id": "FLB_075",
+      "scenarioId": "FLB",
+      "severity": 75,
+      "sourceFile": "Operation_csv_data/FLB/75.csv"
+    },
+    {
+      "id": "FLB_076",
+      "scenarioId": "FLB",
+      "severity": 76,
+      "sourceFile": "Operation_csv_data/FLB/76.csv"
+    },
+    {
+      "id": "FLB_077",
+      "scenarioId": "FLB",
+      "severity": 77,
+      "sourceFile": "Operation_csv_data/FLB/77.csv"
+    },
+    {
+      "id": "FLB_078",
+      "scenarioId": "FLB",
+      "severity": 78,
+      "sourceFile": "Operation_csv_data/FLB/78.csv"
+    },
+    {
+      "id": "FLB_079",
+      "scenarioId": "FLB",
+      "severity": 79,
+      "sourceFile": "Operation_csv_data/FLB/79.csv"
+    },
+    {
+      "id": "FLB_081",
+      "scenarioId": "FLB",
+      "severity": 81,
+      "sourceFile": "Operation_csv_data/FLB/81.csv"
+    },
+    {
+      "id": "FLB_082",
+      "scenarioId": "FLB",
+      "severity": 82,
+      "sourceFile": "Operation_csv_data/FLB/82.csv"
+    },
+    {
+      "id": "FLB_083",
+      "scenarioId": "FLB",
+      "severity": 83,
+      "sourceFile": "Operation_csv_data/FLB/83.csv"
+    },
+    {
+      "id": "FLB_084",
+      "scenarioId": "FLB",
+      "severity": 84,
+      "sourceFile": "Operation_csv_data/FLB/84.csv"
+    },
+    {
+      "id": "FLB_085",
+      "scenarioId": "FLB",
+      "severity": 85,
+      "sourceFile": "Operation_csv_data/FLB/85.csv"
+    },
+    {
+      "id": "FLB_086",
+      "scenarioId": "FLB",
+      "severity": 86,
+      "sourceFile": "Operation_csv_data/FLB/86.csv"
+    },
+    {
+      "id": "FLB_087",
+      "scenarioId": "FLB",
+      "severity": 87,
+      "sourceFile": "Operation_csv_data/FLB/87.csv"
+    },
+    {
+      "id": "FLB_088",
+      "scenarioId": "FLB",
+      "severity": 88,
+      "sourceFile": "Operation_csv_data/FLB/88.csv"
+    },
+    {
+      "id": "FLB_089",
+      "scenarioId": "FLB",
+      "severity": 89,
+      "sourceFile": "Operation_csv_data/FLB/89.csv"
+    },
+    {
+      "id": "FLB_090",
+      "scenarioId": "FLB",
+      "severity": 90,
+      "sourceFile": "Operation_csv_data/FLB/90.csv"
+    },
+    {
+      "id": "FLB_091",
+      "scenarioId": "FLB",
+      "severity": 91,
+      "sourceFile": "Operation_csv_data/FLB/91.csv"
+    },
+    {
+      "id": "FLB_092",
+      "scenarioId": "FLB",
+      "severity": 92,
+      "sourceFile": "Operation_csv_data/FLB/92.csv"
+    },
+    {
+      "id": "FLB_093",
+      "scenarioId": "FLB",
+      "severity": 93,
+      "sourceFile": "Operation_csv_data/FLB/93.csv"
+    },
+    {
+      "id": "FLB_094",
+      "scenarioId": "FLB",
+      "severity": 94,
+      "sourceFile": "Operation_csv_data/FLB/94.csv"
+    },
+    {
+      "id": "FLB_095",
+      "scenarioId": "FLB",
+      "severity": 95,
+      "sourceFile": "Operation_csv_data/FLB/95.csv"
+    },
+    {
+      "id": "FLB_096",
+      "scenarioId": "FLB",
+      "severity": 96,
+      "sourceFile": "Operation_csv_data/FLB/96.csv"
+    },
+    {
+      "id": "FLB_097",
+      "scenarioId": "FLB",
+      "severity": 97,
+      "sourceFile": "Operation_csv_data/FLB/97.csv"
+    },
+    {
+      "id": "FLB_098",
+      "scenarioId": "FLB",
+      "severity": 98,
+      "sourceFile": "Operation_csv_data/FLB/98.csv"
+    },
+    {
+      "id": "FLB_099",
+      "scenarioId": "FLB",
+      "severity": 99,
+      "sourceFile": "Operation_csv_data/FLB/99.csv"
+    },
+    {
+      "id": "FLB_100",
+      "scenarioId": "FLB",
+      "severity": 100,
+      "sourceFile": "Operation_csv_data/FLB/100.csv"
+    },
+    {
+      "id": "RW_001",
+      "scenarioId": "RW",
+      "severity": 1,
+      "sourceFile": "Operation_csv_data/RW/1.csv"
+    },
+    {
+      "id": "RW_002",
+      "scenarioId": "RW",
+      "severity": 2,
+      "sourceFile": "Operation_csv_data/RW/2.csv"
+    },
+    {
+      "id": "RW_003",
+      "scenarioId": "RW",
+      "severity": 3,
+      "sourceFile": "Operation_csv_data/RW/3.csv"
+    },
+    {
+      "id": "RW_004",
+      "scenarioId": "RW",
+      "severity": 4,
+      "sourceFile": "Operation_csv_data/RW/4.csv"
+    },
+    {
+      "id": "RW_005",
+      "scenarioId": "RW",
+      "severity": 5,
+      "sourceFile": "Operation_csv_data/RW/5.csv"
+    },
+    {
+      "id": "RW_006",
+      "scenarioId": "RW",
+      "severity": 6,
+      "sourceFile": "Operation_csv_data/RW/6.csv"
+    },
+    {
+      "id": "RW_007",
+      "scenarioId": "RW",
+      "severity": 7,
+      "sourceFile": "Operation_csv_data/RW/7.csv"
+    },
+    {
+      "id": "RW_008",
+      "scenarioId": "RW",
+      "severity": 8,
+      "sourceFile": "Operation_csv_data/RW/8.csv"
+    },
+    {
+      "id": "RW_009",
+      "scenarioId": "RW",
+      "severity": 9,
+      "sourceFile": "Operation_csv_data/RW/9.csv"
+    },
+    {
+      "id": "RW_010",
+      "scenarioId": "RW",
+      "severity": 10,
+      "sourceFile": "Operation_csv_data/RW/10.csv"
+    },
+    {
+      "id": "RW_011",
+      "scenarioId": "RW",
+      "severity": 11,
+      "sourceFile": "Operation_csv_data/RW/11.csv"
+    },
+    {
+      "id": "RW_012",
+      "scenarioId": "RW",
+      "severity": 12,
+      "sourceFile": "Operation_csv_data/RW/12.csv"
+    },
+    {
+      "id": "RW_013",
+      "scenarioId": "RW",
+      "severity": 13,
+      "sourceFile": "Operation_csv_data/RW/13.csv"
+    },
+    {
+      "id": "RW_014",
+      "scenarioId": "RW",
+      "severity": 14,
+      "sourceFile": "Operation_csv_data/RW/14.csv"
+    },
+    {
+      "id": "RW_015",
+      "scenarioId": "RW",
+      "severity": 15,
+      "sourceFile": "Operation_csv_data/RW/15.csv"
+    },
+    {
+      "id": "RW_016",
+      "scenarioId": "RW",
+      "severity": 16,
+      "sourceFile": "Operation_csv_data/RW/16.csv"
+    },
+    {
+      "id": "RW_017",
+      "scenarioId": "RW",
+      "severity": 17,
+      "sourceFile": "Operation_csv_data/RW/17.csv"
+    },
+    {
+      "id": "RW_018",
+      "scenarioId": "RW",
+      "severity": 18,
+      "sourceFile": "Operation_csv_data/RW/18.csv"
+    },
+    {
+      "id": "RW_019",
+      "scenarioId": "RW",
+      "severity": 19,
+      "sourceFile": "Operation_csv_data/RW/19.csv"
+    },
+    {
+      "id": "RW_020",
+      "scenarioId": "RW",
+      "severity": 20,
+      "sourceFile": "Operation_csv_data/RW/20.csv"
+    },
+    {
+      "id": "RW_021",
+      "scenarioId": "RW",
+      "severity": 21,
+      "sourceFile": "Operation_csv_data/RW/21.csv"
+    },
+    {
+      "id": "RW_022",
+      "scenarioId": "RW",
+      "severity": 22,
+      "sourceFile": "Operation_csv_data/RW/22.csv"
+    },
+    {
+      "id": "RW_023",
+      "scenarioId": "RW",
+      "severity": 23,
+      "sourceFile": "Operation_csv_data/RW/23.csv"
+    },
+    {
+      "id": "RW_024",
+      "scenarioId": "RW",
+      "severity": 24,
+      "sourceFile": "Operation_csv_data/RW/24.csv"
+    },
+    {
+      "id": "RW_025",
+      "scenarioId": "RW",
+      "severity": 25,
+      "sourceFile": "Operation_csv_data/RW/25.csv"
+    },
+    {
+      "id": "RW_026",
+      "scenarioId": "RW",
+      "severity": 26,
+      "sourceFile": "Operation_csv_data/RW/26.csv"
+    },
+    {
+      "id": "RW_027",
+      "scenarioId": "RW",
+      "severity": 27,
+      "sourceFile": "Operation_csv_data/RW/27.csv"
+    },
+    {
+      "id": "RW_028",
+      "scenarioId": "RW",
+      "severity": 28,
+      "sourceFile": "Operation_csv_data/RW/28.csv"
+    },
+    {
+      "id": "RW_029",
+      "scenarioId": "RW",
+      "severity": 29,
+      "sourceFile": "Operation_csv_data/RW/29.csv"
+    },
+    {
+      "id": "RW_030",
+      "scenarioId": "RW",
+      "severity": 30,
+      "sourceFile": "Operation_csv_data/RW/30.csv"
+    },
+    {
+      "id": "RW_031",
+      "scenarioId": "RW",
+      "severity": 31,
+      "sourceFile": "Operation_csv_data/RW/31.csv"
+    },
+    {
+      "id": "RW_032",
+      "scenarioId": "RW",
+      "severity": 32,
+      "sourceFile": "Operation_csv_data/RW/32.csv"
+    },
+    {
+      "id": "RW_033",
+      "scenarioId": "RW",
+      "severity": 33,
+      "sourceFile": "Operation_csv_data/RW/33.csv"
+    },
+    {
+      "id": "RW_034",
+      "scenarioId": "RW",
+      "severity": 34,
+      "sourceFile": "Operation_csv_data/RW/34.csv"
+    },
+    {
+      "id": "RW_035",
+      "scenarioId": "RW",
+      "severity": 35,
+      "sourceFile": "Operation_csv_data/RW/35.csv"
+    },
+    {
+      "id": "RW_036",
+      "scenarioId": "RW",
+      "severity": 36,
+      "sourceFile": "Operation_csv_data/RW/36.csv"
+    },
+    {
+      "id": "RW_037",
+      "scenarioId": "RW",
+      "severity": 37,
+      "sourceFile": "Operation_csv_data/RW/37.csv"
+    },
+    {
+      "id": "RW_038",
+      "scenarioId": "RW",
+      "severity": 38,
+      "sourceFile": "Operation_csv_data/RW/38.csv"
+    },
+    {
+      "id": "RW_039",
+      "scenarioId": "RW",
+      "severity": 39,
+      "sourceFile": "Operation_csv_data/RW/39.csv"
+    },
+    {
+      "id": "RW_040",
+      "scenarioId": "RW",
+      "severity": 40,
+      "sourceFile": "Operation_csv_data/RW/40.csv"
+    },
+    {
+      "id": "RW_041",
+      "scenarioId": "RW",
+      "severity": 41,
+      "sourceFile": "Operation_csv_data/RW/41.csv"
+    },
+    {
+      "id": "RW_042",
+      "scenarioId": "RW",
+      "severity": 42,
+      "sourceFile": "Operation_csv_data/RW/42.csv"
+    },
+    {
+      "id": "RW_043",
+      "scenarioId": "RW",
+      "severity": 43,
+      "sourceFile": "Operation_csv_data/RW/43.csv"
+    },
+    {
+      "id": "RW_044",
+      "scenarioId": "RW",
+      "severity": 44,
+      "sourceFile": "Operation_csv_data/RW/44.csv"
+    },
+    {
+      "id": "RW_045",
+      "scenarioId": "RW",
+      "severity": 45,
+      "sourceFile": "Operation_csv_data/RW/45.csv"
+    },
+    {
+      "id": "RW_046",
+      "scenarioId": "RW",
+      "severity": 46,
+      "sourceFile": "Operation_csv_data/RW/46.csv"
+    },
+    {
+      "id": "RW_047",
+      "scenarioId": "RW",
+      "severity": 47,
+      "sourceFile": "Operation_csv_data/RW/47.csv"
+    },
+    {
+      "id": "RW_048",
+      "scenarioId": "RW",
+      "severity": 48,
+      "sourceFile": "Operation_csv_data/RW/48.csv"
+    },
+    {
+      "id": "RW_049",
+      "scenarioId": "RW",
+      "severity": 49,
+      "sourceFile": "Operation_csv_data/RW/49.csv"
+    },
+    {
+      "id": "RW_050",
+      "scenarioId": "RW",
+      "severity": 50,
+      "sourceFile": "Operation_csv_data/RW/50.csv"
+    },
+    {
+      "id": "RW_051",
+      "scenarioId": "RW",
+      "severity": 51,
+      "sourceFile": "Operation_csv_data/RW/51.csv"
+    },
+    {
+      "id": "RW_052",
+      "scenarioId": "RW",
+      "severity": 52,
+      "sourceFile": "Operation_csv_data/RW/52.csv"
+    },
+    {
+      "id": "RW_053",
+      "scenarioId": "RW",
+      "severity": 53,
+      "sourceFile": "Operation_csv_data/RW/53.csv"
+    },
+    {
+      "id": "RW_054",
+      "scenarioId": "RW",
+      "severity": 54,
+      "sourceFile": "Operation_csv_data/RW/54.csv"
+    },
+    {
+      "id": "RW_055",
+      "scenarioId": "RW",
+      "severity": 55,
+      "sourceFile": "Operation_csv_data/RW/55.csv"
+    },
+    {
+      "id": "RW_056",
+      "scenarioId": "RW",
+      "severity": 56,
+      "sourceFile": "Operation_csv_data/RW/56.csv"
+    },
+    {
+      "id": "RW_057",
+      "scenarioId": "RW",
+      "severity": 57,
+      "sourceFile": "Operation_csv_data/RW/57.csv"
+    },
+    {
+      "id": "RW_058",
+      "scenarioId": "RW",
+      "severity": 58,
+      "sourceFile": "Operation_csv_data/RW/58.csv"
+    },
+    {
+      "id": "RW_059",
+      "scenarioId": "RW",
+      "severity": 59,
+      "sourceFile": "Operation_csv_data/RW/59.csv"
+    },
+    {
+      "id": "RW_060",
+      "scenarioId": "RW",
+      "severity": 60,
+      "sourceFile": "Operation_csv_data/RW/60.csv"
+    },
+    {
+      "id": "RW_061",
+      "scenarioId": "RW",
+      "severity": 61,
+      "sourceFile": "Operation_csv_data/RW/61.csv"
+    },
+    {
+      "id": "RW_062",
+      "scenarioId": "RW",
+      "severity": 62,
+      "sourceFile": "Operation_csv_data/RW/62.csv"
+    },
+    {
+      "id": "RW_063",
+      "scenarioId": "RW",
+      "severity": 63,
+      "sourceFile": "Operation_csv_data/RW/63.csv"
+    },
+    {
+      "id": "RW_064",
+      "scenarioId": "RW",
+      "severity": 64,
+      "sourceFile": "Operation_csv_data/RW/64.csv"
+    },
+    {
+      "id": "RW_065",
+      "scenarioId": "RW",
+      "severity": 65,
+      "sourceFile": "Operation_csv_data/RW/65.csv"
+    },
+    {
+      "id": "RW_066",
+      "scenarioId": "RW",
+      "severity": 66,
+      "sourceFile": "Operation_csv_data/RW/66.csv"
+    },
+    {
+      "id": "RW_067",
+      "scenarioId": "RW",
+      "severity": 67,
+      "sourceFile": "Operation_csv_data/RW/67.csv"
+    },
+    {
+      "id": "RW_068",
+      "scenarioId": "RW",
+      "severity": 68,
+      "sourceFile": "Operation_csv_data/RW/68.csv"
+    },
+    {
+      "id": "RW_069",
+      "scenarioId": "RW",
+      "severity": 69,
+      "sourceFile": "Operation_csv_data/RW/69.csv"
+    },
+    {
+      "id": "RW_070",
+      "scenarioId": "RW",
+      "severity": 70,
+      "sourceFile": "Operation_csv_data/RW/70.csv"
+    },
+    {
+      "id": "RW_071",
+      "scenarioId": "RW",
+      "severity": 71,
+      "sourceFile": "Operation_csv_data/RW/71.csv"
+    },
+    {
+      "id": "RW_072",
+      "scenarioId": "RW",
+      "severity": 72,
+      "sourceFile": "Operation_csv_data/RW/72.csv"
+    },
+    {
+      "id": "RW_073",
+      "scenarioId": "RW",
+      "severity": 73,
+      "sourceFile": "Operation_csv_data/RW/73.csv"
+    },
+    {
+      "id": "RW_074",
+      "scenarioId": "RW",
+      "severity": 74,
+      "sourceFile": "Operation_csv_data/RW/74.csv"
+    },
+    {
+      "id": "RW_075",
+      "scenarioId": "RW",
+      "severity": 75,
+      "sourceFile": "Operation_csv_data/RW/75.csv"
+    },
+    {
+      "id": "RW_076",
+      "scenarioId": "RW",
+      "severity": 76,
+      "sourceFile": "Operation_csv_data/RW/76.csv"
+    },
+    {
+      "id": "RW_077",
+      "scenarioId": "RW",
+      "severity": 77,
+      "sourceFile": "Operation_csv_data/RW/77.csv"
+    },
+    {
+      "id": "RW_078",
+      "scenarioId": "RW",
+      "severity": 78,
+      "sourceFile": "Operation_csv_data/RW/78.csv"
+    },
+    {
+      "id": "RW_079",
+      "scenarioId": "RW",
+      "severity": 79,
+      "sourceFile": "Operation_csv_data/RW/79.csv"
+    },
+    {
+      "id": "RW_080",
+      "scenarioId": "RW",
+      "severity": 80,
+      "sourceFile": "Operation_csv_data/RW/80.csv"
+    },
+    {
+      "id": "RW_081",
+      "scenarioId": "RW",
+      "severity": 81,
+      "sourceFile": "Operation_csv_data/RW/81.csv"
+    },
+    {
+      "id": "RW_082",
+      "scenarioId": "RW",
+      "severity": 82,
+      "sourceFile": "Operation_csv_data/RW/82.csv"
+    },
+    {
+      "id": "RW_083",
+      "scenarioId": "RW",
+      "severity": 83,
+      "sourceFile": "Operation_csv_data/RW/83.csv"
+    },
+    {
+      "id": "RW_084",
+      "scenarioId": "RW",
+      "severity": 84,
+      "sourceFile": "Operation_csv_data/RW/84.csv"
+    },
+    {
+      "id": "RW_085",
+      "scenarioId": "RW",
+      "severity": 85,
+      "sourceFile": "Operation_csv_data/RW/85.csv"
+    },
+    {
+      "id": "RW_086",
+      "scenarioId": "RW",
+      "severity": 86,
+      "sourceFile": "Operation_csv_data/RW/86.csv"
+    },
+    {
+      "id": "RW_087",
+      "scenarioId": "RW",
+      "severity": 87,
+      "sourceFile": "Operation_csv_data/RW/87.csv"
+    },
+    {
+      "id": "RW_088",
+      "scenarioId": "RW",
+      "severity": 88,
+      "sourceFile": "Operation_csv_data/RW/88.csv"
+    },
+    {
+      "id": "RW_089",
+      "scenarioId": "RW",
+      "severity": 89,
+      "sourceFile": "Operation_csv_data/RW/89.csv"
+    },
+    {
+      "id": "RW_090",
+      "scenarioId": "RW",
+      "severity": 90,
+      "sourceFile": "Operation_csv_data/RW/90.csv"
+    },
+    {
+      "id": "RW_091",
+      "scenarioId": "RW",
+      "severity": 91,
+      "sourceFile": "Operation_csv_data/RW/91.csv"
+    },
+    {
+      "id": "RW_092",
+      "scenarioId": "RW",
+      "severity": 92,
+      "sourceFile": "Operation_csv_data/RW/92.csv"
+    },
+    {
+      "id": "RW_093",
+      "scenarioId": "RW",
+      "severity": 93,
+      "sourceFile": "Operation_csv_data/RW/93.csv"
+    },
+    {
+      "id": "RW_094",
+      "scenarioId": "RW",
+      "severity": 94,
+      "sourceFile": "Operation_csv_data/RW/94.csv"
+    },
+    {
+      "id": "RW_095",
+      "scenarioId": "RW",
+      "severity": 95,
+      "sourceFile": "Operation_csv_data/RW/95.csv"
+    },
+    {
+      "id": "RW_096",
+      "scenarioId": "RW",
+      "severity": 96,
+      "sourceFile": "Operation_csv_data/RW/96.csv"
+    },
+    {
+      "id": "RW_097",
+      "scenarioId": "RW",
+      "severity": 97,
+      "sourceFile": "Operation_csv_data/RW/97.csv"
+    },
+    {
+      "id": "RW_098",
+      "scenarioId": "RW",
+      "severity": 98,
+      "sourceFile": "Operation_csv_data/RW/98.csv"
+    },
+    {
+      "id": "RW_099",
+      "scenarioId": "RW",
+      "severity": 99,
+      "sourceFile": "Operation_csv_data/RW/99.csv"
+    },
+    {
+      "id": "RW_100",
+      "scenarioId": "RW",
+      "severity": 100,
+      "sourceFile": "Operation_csv_data/RW/100.csv"
+    },
+    {
+      "id": "LR_001",
+      "scenarioId": "LR",
+      "severity": 1,
+      "sourceFile": "Operation_csv_data/LR/1.csv"
+    },
+    {
+      "id": "LR_002",
+      "scenarioId": "LR",
+      "severity": 2,
+      "sourceFile": "Operation_csv_data/LR/2.csv"
+    },
+    {
+      "id": "LR_003",
+      "scenarioId": "LR",
+      "severity": 3,
+      "sourceFile": "Operation_csv_data/LR/3.csv"
+    },
+    {
+      "id": "LR_004",
+      "scenarioId": "LR",
+      "severity": 4,
+      "sourceFile": "Operation_csv_data/LR/4.csv"
+    },
+    {
+      "id": "LR_005",
+      "scenarioId": "LR",
+      "severity": 5,
+      "sourceFile": "Operation_csv_data/LR/5.csv"
+    },
+    {
+      "id": "LR_006",
+      "scenarioId": "LR",
+      "severity": 6,
+      "sourceFile": "Operation_csv_data/LR/6.csv"
+    },
+    {
+      "id": "LR_007",
+      "scenarioId": "LR",
+      "severity": 7,
+      "sourceFile": "Operation_csv_data/LR/7.csv"
+    },
+    {
+      "id": "LR_008",
+      "scenarioId": "LR",
+      "severity": 8,
+      "sourceFile": "Operation_csv_data/LR/8.csv"
+    },
+    {
+      "id": "LR_009",
+      "scenarioId": "LR",
+      "severity": 9,
+      "sourceFile": "Operation_csv_data/LR/9.csv"
+    },
+    {
+      "id": "LR_010",
+      "scenarioId": "LR",
+      "severity": 10,
+      "sourceFile": "Operation_csv_data/LR/10.csv"
+    },
+    {
+      "id": "LR_011",
+      "scenarioId": "LR",
+      "severity": 11,
+      "sourceFile": "Operation_csv_data/LR/11.csv"
+    },
+    {
+      "id": "LR_012",
+      "scenarioId": "LR",
+      "severity": 12,
+      "sourceFile": "Operation_csv_data/LR/12.csv"
+    },
+    {
+      "id": "LR_013",
+      "scenarioId": "LR",
+      "severity": 13,
+      "sourceFile": "Operation_csv_data/LR/13.csv"
+    },
+    {
+      "id": "LR_014",
+      "scenarioId": "LR",
+      "severity": 14,
+      "sourceFile": "Operation_csv_data/LR/14.csv"
+    },
+    {
+      "id": "LR_015",
+      "scenarioId": "LR",
+      "severity": 15,
+      "sourceFile": "Operation_csv_data/LR/15.csv"
+    },
+    {
+      "id": "LR_016",
+      "scenarioId": "LR",
+      "severity": 16,
+      "sourceFile": "Operation_csv_data/LR/16.csv"
+    },
+    {
+      "id": "LR_017",
+      "scenarioId": "LR",
+      "severity": 17,
+      "sourceFile": "Operation_csv_data/LR/17.csv"
+    },
+    {
+      "id": "LR_018",
+      "scenarioId": "LR",
+      "severity": 18,
+      "sourceFile": "Operation_csv_data/LR/18.csv"
+    },
+    {
+      "id": "LR_019",
+      "scenarioId": "LR",
+      "severity": 19,
+      "sourceFile": "Operation_csv_data/LR/19.csv"
+    },
+    {
+      "id": "LR_020",
+      "scenarioId": "LR",
+      "severity": 20,
+      "sourceFile": "Operation_csv_data/LR/20.csv"
+    },
+    {
+      "id": "LR_021",
+      "scenarioId": "LR",
+      "severity": 21,
+      "sourceFile": "Operation_csv_data/LR/21.csv"
+    },
+    {
+      "id": "LR_022",
+      "scenarioId": "LR",
+      "severity": 22,
+      "sourceFile": "Operation_csv_data/LR/22.csv"
+    },
+    {
+      "id": "LR_023",
+      "scenarioId": "LR",
+      "severity": 23,
+      "sourceFile": "Operation_csv_data/LR/23.csv"
+    },
+    {
+      "id": "LR_024",
+      "scenarioId": "LR",
+      "severity": 24,
+      "sourceFile": "Operation_csv_data/LR/24.csv"
+    },
+    {
+      "id": "LR_025",
+      "scenarioId": "LR",
+      "severity": 25,
+      "sourceFile": "Operation_csv_data/LR/25.csv"
+    },
+    {
+      "id": "LR_026",
+      "scenarioId": "LR",
+      "severity": 26,
+      "sourceFile": "Operation_csv_data/LR/26.csv"
+    },
+    {
+      "id": "LR_027",
+      "scenarioId": "LR",
+      "severity": 27,
+      "sourceFile": "Operation_csv_data/LR/27.csv"
+    },
+    {
+      "id": "LR_028",
+      "scenarioId": "LR",
+      "severity": 28,
+      "sourceFile": "Operation_csv_data/LR/28.csv"
+    },
+    {
+      "id": "LR_029",
+      "scenarioId": "LR",
+      "severity": 29,
+      "sourceFile": "Operation_csv_data/LR/29.csv"
+    },
+    {
+      "id": "LR_030",
+      "scenarioId": "LR",
+      "severity": 30,
+      "sourceFile": "Operation_csv_data/LR/30.csv"
+    },
+    {
+      "id": "LR_031",
+      "scenarioId": "LR",
+      "severity": 31,
+      "sourceFile": "Operation_csv_data/LR/31.csv"
+    },
+    {
+      "id": "LR_032",
+      "scenarioId": "LR",
+      "severity": 32,
+      "sourceFile": "Operation_csv_data/LR/32.csv"
+    },
+    {
+      "id": "LR_033",
+      "scenarioId": "LR",
+      "severity": 33,
+      "sourceFile": "Operation_csv_data/LR/33.csv"
+    },
+    {
+      "id": "LR_034",
+      "scenarioId": "LR",
+      "severity": 34,
+      "sourceFile": "Operation_csv_data/LR/34.csv"
+    },
+    {
+      "id": "LR_035",
+      "scenarioId": "LR",
+      "severity": 35,
+      "sourceFile": "Operation_csv_data/LR/35.csv"
+    },
+    {
+      "id": "LR_036",
+      "scenarioId": "LR",
+      "severity": 36,
+      "sourceFile": "Operation_csv_data/LR/36.csv"
+    },
+    {
+      "id": "LR_037",
+      "scenarioId": "LR",
+      "severity": 37,
+      "sourceFile": "Operation_csv_data/LR/37.csv"
+    },
+    {
+      "id": "LR_038",
+      "scenarioId": "LR",
+      "severity": 38,
+      "sourceFile": "Operation_csv_data/LR/38.csv"
+    },
+    {
+      "id": "LR_039",
+      "scenarioId": "LR",
+      "severity": 39,
+      "sourceFile": "Operation_csv_data/LR/39.csv"
+    },
+    {
+      "id": "LR_040",
+      "scenarioId": "LR",
+      "severity": 40,
+      "sourceFile": "Operation_csv_data/LR/40.csv"
+    },
+    {
+      "id": "LR_041",
+      "scenarioId": "LR",
+      "severity": 41,
+      "sourceFile": "Operation_csv_data/LR/41.csv"
+    },
+    {
+      "id": "LR_042",
+      "scenarioId": "LR",
+      "severity": 42,
+      "sourceFile": "Operation_csv_data/LR/42.csv"
+    },
+    {
+      "id": "LR_043",
+      "scenarioId": "LR",
+      "severity": 43,
+      "sourceFile": "Operation_csv_data/LR/43.csv"
+    },
+    {
+      "id": "LR_044",
+      "scenarioId": "LR",
+      "severity": 44,
+      "sourceFile": "Operation_csv_data/LR/44.csv"
+    },
+    {
+      "id": "LR_045",
+      "scenarioId": "LR",
+      "severity": 45,
+      "sourceFile": "Operation_csv_data/LR/45.csv"
+    },
+    {
+      "id": "LR_046",
+      "scenarioId": "LR",
+      "severity": 46,
+      "sourceFile": "Operation_csv_data/LR/46.csv"
+    },
+    {
+      "id": "LR_047",
+      "scenarioId": "LR",
+      "severity": 47,
+      "sourceFile": "Operation_csv_data/LR/47.csv"
+    },
+    {
+      "id": "LR_048",
+      "scenarioId": "LR",
+      "severity": 48,
+      "sourceFile": "Operation_csv_data/LR/48.csv"
+    },
+    {
+      "id": "LR_049",
+      "scenarioId": "LR",
+      "severity": 49,
+      "sourceFile": "Operation_csv_data/LR/49.csv"
+    },
+    {
+      "id": "LR_050",
+      "scenarioId": "LR",
+      "severity": 50,
+      "sourceFile": "Operation_csv_data/LR/50.csv"
+    },
+    {
+      "id": "LR_051",
+      "scenarioId": "LR",
+      "severity": 51,
+      "sourceFile": "Operation_csv_data/LR/51.csv"
+    },
+    {
+      "id": "LR_052",
+      "scenarioId": "LR",
+      "severity": 52,
+      "sourceFile": "Operation_csv_data/LR/52.csv"
+    },
+    {
+      "id": "LR_053",
+      "scenarioId": "LR",
+      "severity": 53,
+      "sourceFile": "Operation_csv_data/LR/53.csv"
+    },
+    {
+      "id": "LR_054",
+      "scenarioId": "LR",
+      "severity": 54,
+      "sourceFile": "Operation_csv_data/LR/54.csv"
+    },
+    {
+      "id": "LR_055",
+      "scenarioId": "LR",
+      "severity": 55,
+      "sourceFile": "Operation_csv_data/LR/55.csv"
+    },
+    {
+      "id": "LR_056",
+      "scenarioId": "LR",
+      "severity": 56,
+      "sourceFile": "Operation_csv_data/LR/56.csv"
+    },
+    {
+      "id": "LR_057",
+      "scenarioId": "LR",
+      "severity": 57,
+      "sourceFile": "Operation_csv_data/LR/57.csv"
+    },
+    {
+      "id": "LR_058",
+      "scenarioId": "LR",
+      "severity": 58,
+      "sourceFile": "Operation_csv_data/LR/58.csv"
+    },
+    {
+      "id": "LR_059",
+      "scenarioId": "LR",
+      "severity": 59,
+      "sourceFile": "Operation_csv_data/LR/59.csv"
+    },
+    {
+      "id": "LR_060",
+      "scenarioId": "LR",
+      "severity": 60,
+      "sourceFile": "Operation_csv_data/LR/60.csv"
+    },
+    {
+      "id": "LR_061",
+      "scenarioId": "LR",
+      "severity": 61,
+      "sourceFile": "Operation_csv_data/LR/61.csv"
+    },
+    {
+      "id": "LR_062",
+      "scenarioId": "LR",
+      "severity": 62,
+      "sourceFile": "Operation_csv_data/LR/62.csv"
+    },
+    {
+      "id": "LR_063",
+      "scenarioId": "LR",
+      "severity": 63,
+      "sourceFile": "Operation_csv_data/LR/63.csv"
+    },
+    {
+      "id": "LR_064",
+      "scenarioId": "LR",
+      "severity": 64,
+      "sourceFile": "Operation_csv_data/LR/64.csv"
+    },
+    {
+      "id": "LR_065",
+      "scenarioId": "LR",
+      "severity": 65,
+      "sourceFile": "Operation_csv_data/LR/65.csv"
+    },
+    {
+      "id": "LR_066",
+      "scenarioId": "LR",
+      "severity": 66,
+      "sourceFile": "Operation_csv_data/LR/66.csv"
+    },
+    {
+      "id": "LR_067",
+      "scenarioId": "LR",
+      "severity": 67,
+      "sourceFile": "Operation_csv_data/LR/67.csv"
+    },
+    {
+      "id": "LR_068",
+      "scenarioId": "LR",
+      "severity": 68,
+      "sourceFile": "Operation_csv_data/LR/68.csv"
+    },
+    {
+      "id": "LR_069",
+      "scenarioId": "LR",
+      "severity": 69,
+      "sourceFile": "Operation_csv_data/LR/69.csv"
+    },
+    {
+      "id": "LR_070",
+      "scenarioId": "LR",
+      "severity": 70,
+      "sourceFile": "Operation_csv_data/LR/70.csv"
+    },
+    {
+      "id": "LR_071",
+      "scenarioId": "LR",
+      "severity": 71,
+      "sourceFile": "Operation_csv_data/LR/71.csv"
+    },
+    {
+      "id": "LR_072",
+      "scenarioId": "LR",
+      "severity": 72,
+      "sourceFile": "Operation_csv_data/LR/72.csv"
+    },
+    {
+      "id": "LR_073",
+      "scenarioId": "LR",
+      "severity": 73,
+      "sourceFile": "Operation_csv_data/LR/73.csv"
+    },
+    {
+      "id": "LR_074",
+      "scenarioId": "LR",
+      "severity": 74,
+      "sourceFile": "Operation_csv_data/LR/74.csv"
+    },
+    {
+      "id": "LR_075",
+      "scenarioId": "LR",
+      "severity": 75,
+      "sourceFile": "Operation_csv_data/LR/75.csv"
+    },
+    {
+      "id": "LR_076",
+      "scenarioId": "LR",
+      "severity": 76,
+      "sourceFile": "Operation_csv_data/LR/76.csv"
+    },
+    {
+      "id": "LR_077",
+      "scenarioId": "LR",
+      "severity": 77,
+      "sourceFile": "Operation_csv_data/LR/77.csv"
+    },
+    {
+      "id": "LR_078",
+      "scenarioId": "LR",
+      "severity": 78,
+      "sourceFile": "Operation_csv_data/LR/78.csv"
+    },
+    {
+      "id": "LR_079",
+      "scenarioId": "LR",
+      "severity": 79,
+      "sourceFile": "Operation_csv_data/LR/79.csv"
+    },
+    {
+      "id": "LR_080",
+      "scenarioId": "LR",
+      "severity": 80,
+      "sourceFile": "Operation_csv_data/LR/80.csv"
+    },
+    {
+      "id": "LR_081",
+      "scenarioId": "LR",
+      "severity": 81,
+      "sourceFile": "Operation_csv_data/LR/81.csv"
+    },
+    {
+      "id": "LR_082",
+      "scenarioId": "LR",
+      "severity": 82,
+      "sourceFile": "Operation_csv_data/LR/82.csv"
+    },
+    {
+      "id": "LR_083",
+      "scenarioId": "LR",
+      "severity": 83,
+      "sourceFile": "Operation_csv_data/LR/83.csv"
+    },
+    {
+      "id": "LR_084",
+      "scenarioId": "LR",
+      "severity": 84,
+      "sourceFile": "Operation_csv_data/LR/84.csv"
+    },
+    {
+      "id": "LR_085",
+      "scenarioId": "LR",
+      "severity": 85,
+      "sourceFile": "Operation_csv_data/LR/85.csv"
+    },
+    {
+      "id": "LR_086",
+      "scenarioId": "LR",
+      "severity": 86,
+      "sourceFile": "Operation_csv_data/LR/86.csv"
+    },
+    {
+      "id": "LR_087",
+      "scenarioId": "LR",
+      "severity": 87,
+      "sourceFile": "Operation_csv_data/LR/87.csv"
+    },
+    {
+      "id": "LR_088",
+      "scenarioId": "LR",
+      "severity": 88,
+      "sourceFile": "Operation_csv_data/LR/88.csv"
+    },
+    {
+      "id": "LR_089",
+      "scenarioId": "LR",
+      "severity": 89,
+      "sourceFile": "Operation_csv_data/LR/89.csv"
+    },
+    {
+      "id": "LR_090",
+      "scenarioId": "LR",
+      "severity": 90,
+      "sourceFile": "Operation_csv_data/LR/90.csv"
+    },
+    {
+      "id": "LR_091",
+      "scenarioId": "LR",
+      "severity": 91,
+      "sourceFile": "Operation_csv_data/LR/91.csv"
+    },
+    {
+      "id": "LR_092",
+      "scenarioId": "LR",
+      "severity": 92,
+      "sourceFile": "Operation_csv_data/LR/92.csv"
+    },
+    {
+      "id": "LR_093",
+      "scenarioId": "LR",
+      "severity": 93,
+      "sourceFile": "Operation_csv_data/LR/93.csv"
+    },
+    {
+      "id": "LR_094",
+      "scenarioId": "LR",
+      "severity": 94,
+      "sourceFile": "Operation_csv_data/LR/94.csv"
+    },
+    {
+      "id": "LR_095",
+      "scenarioId": "LR",
+      "severity": 95,
+      "sourceFile": "Operation_csv_data/LR/95.csv"
+    },
+    {
+      "id": "LR_096",
+      "scenarioId": "LR",
+      "severity": 96,
+      "sourceFile": "Operation_csv_data/LR/96.csv"
+    },
+    {
+      "id": "LR_097",
+      "scenarioId": "LR",
+      "severity": 97,
+      "sourceFile": "Operation_csv_data/LR/97.csv"
+    },
+    {
+      "id": "LR_098",
+      "scenarioId": "LR",
+      "severity": 98,
+      "sourceFile": "Operation_csv_data/LR/98.csv"
+    },
+    {
+      "id": "LR_099",
+      "scenarioId": "LR",
+      "severity": 99,
+      "sourceFile": "Operation_csv_data/LR/99.csv"
+    }
+  ],
+  "counts": {
+    "constructionPool": 298,
+    "heldout": 1,
+    "total": 299
+  },
+  "constructionPool": {
+    "count": 298,
+    "mode": "open-no-severity-holdout-except-reference"
+  },
+  "heldout": {
+    "count": 1,
+    "sampleIds": [
+      "FLB_080"
+    ],
+    "inBrowser": false
+  },
+  "source": {
+    "root": "Operation_csv_data",
+    "readme": "README.md",
+    "paper": "Qi et al., Scientific Data 9:766 (2022), DOI 10.1038/s41597-022-01879-1"
+  },
+  "preprocessVersion": "case1118-v1.0.0",
+  "checksums": {
+    "WSPY": "2abc5cb8c89a037997617feb457253815f5bbe94f0f551fab24ed9dfa06078e0"
+  },
+  "warnings": [
+    "reference sample(s) FLB_080 are excluded from the browser package",
+    "reference-backed retrospective case; prior data scouting prevents a strict blind claim",
+    "severity is metadata; scenarioId is the class label"
+  ]
+}

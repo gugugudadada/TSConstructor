@@ -28,7 +28,7 @@ function openModal(tab) {
   ui.targetTab = tab;
   draft.value = {
     name: tab === 'new' ? '缺陷候选类（新建）' : '',
-    desc: tab === 'new' ? '用户新建的目标类别：所有旧类别都可作为参考素材（跨类取材）。' : '',
+    desc: tab === 'new' ? '新建目标类别。' : '',
     cls: store.target?.mode === 'missing' ? store.target.key : defaultCls.value,
   };
   ui.targetModal = true;
@@ -48,7 +48,7 @@ function confirm() {
 
 <template>
   <div class="dev">
-    <div class="dev-head"><b>目标类别（任务 scope）</b><span class="hint">D1 · 构造阶段不使用该类隐藏样本</span></div>
+    <div class="dev-head"><b>目标类别</b></div>
     <div class="tcard">
       <div class="tc-top">
         <span class="tc-mode" :class="store.target?.mode">{{ modeText }}</span>
@@ -74,16 +74,11 @@ function confirm() {
       </div>
 
       <template v-if="ui.targetTab === 'new'">
-        <p class="mnote">新建一个目标类别：<b>所有旧类别</b>都可作为参考素材（示范"从不同旧类别取材"）。系统不自动决定目标模式。</p>
         <div class="mrow"><label>类别名</label><input v-model="draft.name" type="text" placeholder="例如：缺陷候选类（新建）" /></div>
         <div class="mrow"><label>领域说明</label><input v-model="draft.desc" type="text" placeholder="目标模式的语义（供追溯，不用于自动推断）" /></div>
       </template>
 
       <template v-else>
-        <p class="mnote">
-          选定一个已有类别作为"目标语义"，其 TRAIN 样本将从素材中<b>隐藏</b>（不参与源样本选择 / 参数调整 / 规则设计）。
-          界面只显示"该类的语义与计数"，不显示波形点。
-        </p>
         <div class="mrow">
           <label>目标类</label>
           <select v-model="draft.cls">
@@ -96,7 +91,7 @@ function confirm() {
         <button class="btn sm ghost" @click="ui.targetModal = false">取消</button>
         <button class="btn sm primary" @click="confirm">确定（重建容器）</button>
       </div>
-      <p class="mnote">确定 = 显式重建容器：素材 / 配方 / 候选 / 选区全部清空（记录保留留痕）。</p>
+      <p class="mnote">确定后：素材 / 配方 / 候选 / 选区清空。</p>
     </div>
   </div>
 </template>

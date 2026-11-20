@@ -1,0 +1,12 @@
+{
+  "spec": "case1118-v1.0.0",
+  "items": [
+    {
+      "id": "WSPY",
+      "name": "Flow Pressurizer spray",
+      "unit": "t/hr",
+      "officialLabel": "Flow Pressurizer spray (t/hr)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    }
+  ]
+}

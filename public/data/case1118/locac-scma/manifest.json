@@ -1,0 +1,662 @@
+{
+  "spec": "case1118-v1.0.0",
+  "datasetId": "nppad",
+  "datasetName": "NPPAD · locac-scma",
+  "scenarioId": "LOCAC",
+  "scenarioName": "Loss of Coolant Accident (Cold Leg)",
+  "scenarios": [
+    {
+      "id": "LOCAC",
+      "name": "Loss of Coolant Accident (Cold Leg)",
+      "count": 99,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    }
+  ],
+  "time": {
+    "start": 0,
+    "end": 3000,
+    "step": 10,
+    "count": 301
+  },
+  "defaultVariable": "SCMA",
+  "targetSeverity": 50,
+  "targetScenario": "LOCAC",
+  "variables": {
+    "SCMA": {
+      "id": "SCMA",
+      "name": "Temp Loop A subcooling margin",
+      "unit": "°C",
+      "officialLabel": "Temp Loop A subcooling margin (°C)",
+      "source": "NPPAD README Table 2 / Operation_csv_data"
+    }
+  },
+  "variableFiles": {
+    "SCMA": "SCMA.json"
+  },
+  "samples": [
+    {
+      "id": "LOCAC_001",
+      "scenarioId": "LOCAC",
+      "severity": 1,
+      "sourceFile": "Operation_csv_data/LOCAC/1.csv"
+    },
+    {
+      "id": "LOCAC_002",
+      "scenarioId": "LOCAC",
+      "severity": 2,
+      "sourceFile": "Operation_csv_data/LOCAC/2.csv"
+    },
+    {
+      "id": "LOCAC_003",
+      "scenarioId": "LOCAC",
+      "severity": 3,
+      "sourceFile": "Operation_csv_data/LOCAC/3.csv"
+    },
+    {
+      "id": "LOCAC_004",
+      "scenarioId": "LOCAC",
+      "severity": 4,
+      "sourceFile": "Operation_csv_data/LOCAC/4.csv"
+    },
+    {
+      "id": "LOCAC_005",
+      "scenarioId": "LOCAC",
+      "severity": 5,
+      "sourceFile": "Operation_csv_data/LOCAC/5.csv"
+    },
+    {
+      "id": "LOCAC_006",
+      "scenarioId": "LOCAC",
+      "severity": 6,
+      "sourceFile": "Operation_csv_data/LOCAC/6.csv"
+    },
+    {
+      "id": "LOCAC_007",
+      "scenarioId": "LOCAC",
+      "severity": 7,
+      "sourceFile": "Operation_csv_data/LOCAC/7.csv"
+    },
+    {
+      "id": "LOCAC_008",
+      "scenarioId": "LOCAC",
+      "severity": 8,
+      "sourceFile": "Operation_csv_data/LOCAC/8.csv"
+    },
+    {
+      "id": "LOCAC_009",
+      "scenarioId": "LOCAC",
+      "severity": 9,
+      "sourceFile": "Operation_csv_data/LOCAC/9.csv"
+    },
+    {
+      "id": "LOCAC_010",
+      "scenarioId": "LOCAC",
+      "severity": 10,
+      "sourceFile": "Operation_csv_data/LOCAC/10.csv"
+    },
+    {
+      "id": "LOCAC_011",
+      "scenarioId": "LOCAC",
+      "severity": 11,
+      "sourceFile": "Operation_csv_data/LOCAC/11.csv"
+    },
+    {
+      "id": "LOCAC_012",
+      "scenarioId": "LOCAC",
+      "severity": 12,
+      "sourceFile": "Operation_csv_data/LOCAC/12.csv"
+    },
+    {
+      "id": "LOCAC_013",
+      "scenarioId": "LOCAC",
+      "severity": 13,
+      "sourceFile": "Operation_csv_data/LOCAC/13.csv"
+    },
+    {
+      "id": "LOCAC_014",
+      "scenarioId": "LOCAC",
+      "severity": 14,
+      "sourceFile": "Operation_csv_data/LOCAC/14.csv"
+    },
+    {
+      "id": "LOCAC_015",
+      "scenarioId": "LOCAC",
+      "severity": 15,
+      "sourceFile": "Operation_csv_data/LOCAC/15.csv"
+    },
+    {
+      "id": "LOCAC_016",
+      "scenarioId": "LOCAC",
+      "severity": 16,
+      "sourceFile": "Operation_csv_data/LOCAC/16.csv"
+    },
+    {
+      "id": "LOCAC_017",
+      "scenarioId": "LOCAC",
+      "severity": 17,
+      "sourceFile": "Operation_csv_data/LOCAC/17.csv"
+    },
+    {
+      "id": "LOCAC_018",
+      "scenarioId": "LOCAC",
+      "severity": 18,
+      "sourceFile": "Operation_csv_data/LOCAC/18.csv"
+    },
+    {
+      "id": "LOCAC_019",
+      "scenarioId": "LOCAC",
+      "severity": 19,
+      "sourceFile": "Operation_csv_data/LOCAC/19.csv"
+    },
+    {
+      "id": "LOCAC_020",
+      "scenarioId": "LOCAC",
+      "severity": 20,
+      "sourceFile": "Operation_csv_data/LOCAC/20.csv"
+    },
+    {
+      "id": "LOCAC_021",
+      "scenarioId": "LOCAC",
+      "severity": 21,
+      "sourceFile": "Operation_csv_data/LOCAC/21.csv"
+    },
+    {
+      "id": "LOCAC_022",
+      "scenarioId": "LOCAC",
+      "severity": 22,
+      "sourceFile": "Operation_csv_data/LOCAC/22.csv"
+    },
+    {
+      "id": "LOCAC_023",
+      "scenarioId": "LOCAC",
+      "severity": 23,
+      "sourceFile": "Operation_csv_data/LOCAC/23.csv"
+    },
+    {
+      "id": "LOCAC_024",
+      "scenarioId": "LOCAC",
+      "severity": 24,
+      "sourceFile": "Operation_csv_data/LOCAC/24.csv"
+    },
+    {
+      "id": "LOCAC_025",
+      "scenarioId": "LOCAC",
+      "severity": 25,
+      "sourceFile": "Operation_csv_data/LOCAC/25.csv"
+    },
+    {
+      "id": "LOCAC_026",
+      "scenarioId": "LOCAC",
+      "severity": 26,
+      "sourceFile": "Operation_csv_data/LOCAC/26.csv"
+    },
+    {
+      "id": "LOCAC_027",
+      "scenarioId": "LOCAC",
+      "severity": 27,
+      "sourceFile": "Operation_csv_data/LOCAC/27.csv"
+    },
+    {
+      "id": "LOCAC_028",
+      "scenarioId": "LOCAC",
+      "severity": 28,
+      "sourceFile": "Operation_csv_data/LOCAC/28.csv"
+    },
+    {
+      "id": "LOCAC_029",
+      "scenarioId": "LOCAC",
+      "severity": 29,
+      "sourceFile": "Operation_csv_data/LOCAC/29.csv"
+    },
+    {
+      "id": "LOCAC_030",
+      "scenarioId": "LOCAC",
+      "severity": 30,
+      "sourceFile": "Operation_csv_data/LOCAC/30.csv"
+    },
+    {
+      "id": "LOCAC_031",
+      "scenarioId": "LOCAC",
+      "severity": 31,
+      "sourceFile": "Operation_csv_data/LOCAC/31.csv"
+    },
+    {
+      "id": "LOCAC_032",
+      "scenarioId": "LOCAC",
+      "severity": 32,
+      "sourceFile": "Operation_csv_data/LOCAC/32.csv"
+    },
+    {
+      "id": "LOCAC_033",
+      "scenarioId": "LOCAC",
+      "severity": 33,
+      "sourceFile": "Operation_csv_data/LOCAC/33.csv"
+    },
+    {
+      "id": "LOCAC_034",
+      "scenarioId": "LOCAC",
+      "severity": 34,
+      "sourceFile": "Operation_csv_data/LOCAC/34.csv"
+    },
+    {
+      "id": "LOCAC_035",
+      "scenarioId": "LOCAC",
+      "severity": 35,
+      "sourceFile": "Operation_csv_data/LOCAC/35.csv"
+    },
+    {
+      "id": "LOCAC_036",
+      "scenarioId": "LOCAC",
+      "severity": 36,
+      "sourceFile": "Operation_csv_data/LOCAC/36.csv"
+    },
+    {
+      "id": "LOCAC_037",
+      "scenarioId": "LOCAC",
+      "severity": 37,
+      "sourceFile": "Operation_csv_data/LOCAC/37.csv"
+    },
+    {
+      "id": "LOCAC_038",
+      "scenarioId": "LOCAC",
+      "severity": 38,
+      "sourceFile": "Operation_csv_data/LOCAC/38.csv"
+    },
+    {
+      "id": "LOCAC_039",
+      "scenarioId": "LOCAC",
+      "severity": 39,
+      "sourceFile": "Operation_csv_data/LOCAC/39.csv"
+    },
+    {
+      "id": "LOCAC_040",
+      "scenarioId": "LOCAC",
+      "severity": 40,
+      "sourceFile": "Operation_csv_data/LOCAC/40.csv"
+    },
+    {
+      "id": "LOCAC_041",
+      "scenarioId": "LOCAC",
+      "severity": 41,
+      "sourceFile": "Operation_csv_data/LOCAC/41.csv"
+    },
+    {
+      "id": "LOCAC_042",
+      "scenarioId": "LOCAC",
+      "severity": 42,
+      "sourceFile": "Operation_csv_data/LOCAC/42.csv"
+    },
+    {
+      "id": "LOCAC_043",
+      "scenarioId": "LOCAC",
+      "severity": 43,
+      "sourceFile": "Operation_csv_data/LOCAC/43.csv"
+    },
+    {
+      "id": "LOCAC_044",
+      "scenarioId": "LOCAC",
+      "severity": 44,
+      "sourceFile": "Operation_csv_data/LOCAC/44.csv"
+    },
+    {
+      "id": "LOCAC_045",
+      "scenarioId": "LOCAC",
+      "severity": 45,
+      "sourceFile": "Operation_csv_data/LOCAC/45.csv"
+    },
+    {
+      "id": "LOCAC_046",
+      "scenarioId": "LOCAC",
+      "severity": 46,
+      "sourceFile": "Operation_csv_data/LOCAC/46.csv"
+    },
+    {
+      "id": "LOCAC_047",
+      "scenarioId": "LOCAC",
+      "severity": 47,
+      "sourceFile": "Operation_csv_data/LOCAC/47.csv"
+    },
+    {
+      "id": "LOCAC_048",
+      "scenarioId": "LOCAC",
+      "severity": 48,
+      "sourceFile": "Operation_csv_data/LOCAC/48.csv"
+    },
+    {
+      "id": "LOCAC_049",
+      "scenarioId": "LOCAC",
+      "severity": 49,
+      "sourceFile": "Operation_csv_data/LOCAC/49.csv"
+    },
+    {
+      "id": "LOCAC_051",
+      "scenarioId": "LOCAC",
+      "severity": 51,
+      "sourceFile": "Operation_csv_data/LOCAC/51.csv"
+    },
+    {
+      "id": "LOCAC_052",
+      "scenarioId": "LOCAC",
+      "severity": 52,
+      "sourceFile": "Operation_csv_data/LOCAC/52.csv"
+    },
+    {
+      "id": "LOCAC_053",
+      "scenarioId": "LOCAC",
+      "severity": 53,
+      "sourceFile": "Operation_csv_data/LOCAC/53.csv"
+    },
+    {
+      "id": "LOCAC_054",
+      "scenarioId": "LOCAC",
+      "severity": 54,
+      "sourceFile": "Operation_csv_data/LOCAC/54.csv"
+    },
+    {
+      "id": "LOCAC_055",
+      "scenarioId": "LOCAC",
+      "severity": 55,
+      "sourceFile": "Operation_csv_data/LOCAC/55.csv"
+    },
+    {
+      "id": "LOCAC_056",
+      "scenarioId": "LOCAC",
+      "severity": 56,
+      "sourceFile": "Operation_csv_data/LOCAC/56.csv"
+    },
+    {
+      "id": "LOCAC_057",
+      "scenarioId": "LOCAC",
+      "severity": 57,
+      "sourceFile": "Operation_csv_data/LOCAC/57.csv"
+    },
+    {
+      "id": "LOCAC_058",
+      "scenarioId": "LOCAC",
+      "severity": 58,
+      "sourceFile": "Operation_csv_data/LOCAC/58.csv"
+    },
+    {
+      "id": "LOCAC_059",
+      "scenarioId": "LOCAC",
+      "severity": 59,
+      "sourceFile": "Operation_csv_data/LOCAC/59.csv"
+    },
+    {
+      "id": "LOCAC_060",
+      "scenarioId": "LOCAC",
+      "severity": 60,
+      "sourceFile": "Operation_csv_data/LOCAC/60.csv"
+    },
+    {
+      "id": "LOCAC_061",
+      "scenarioId": "LOCAC",
+      "severity": 61,
+      "sourceFile": "Operation_csv_data/LOCAC/61.csv"
+    },
+    {
+      "id": "LOCAC_062",
+      "scenarioId": "LOCAC",
+      "severity": 62,
+      "sourceFile": "Operation_csv_data/LOCAC/62.csv"
+    },
+    {
+      "id": "LOCAC_063",
+      "scenarioId": "LOCAC",
+      "severity": 63,
+      "sourceFile": "Operation_csv_data/LOCAC/63.csv"
+    },
+    {
+      "id": "LOCAC_064",
+      "scenarioId": "LOCAC",
+      "severity": 64,
+      "sourceFile": "Operation_csv_data/LOCAC/64.csv"
+    },
+    {
+      "id": "LOCAC_065",
+      "scenarioId": "LOCAC",
+      "severity": 65,
+      "sourceFile": "Operation_csv_data/LOCAC/65.csv"
+    },
+    {
+      "id": "LOCAC_066",
+      "scenarioId": "LOCAC",
+      "severity": 66,
+      "sourceFile": "Operation_csv_data/LOCAC/66.csv"
+    },
+    {
+      "id": "LOCAC_067",
+      "scenarioId": "LOCAC",
+      "severity": 67,
+      "sourceFile": "Operation_csv_data/LOCAC/67.csv"
+    },
+    {
+      "id": "LOCAC_068",
+      "scenarioId": "LOCAC",
+      "severity": 68,
+      "sourceFile": "Operation_csv_data/LOCAC/68.csv"
+    },
+    {
+      "id": "LOCAC_069",
+      "scenarioId": "LOCAC",
+      "severity": 69,
+      "sourceFile": "Operation_csv_data/LOCAC/69.csv"
+    },
+    {
+      "id": "LOCAC_070",
+      "scenarioId": "LOCAC",
+      "severity": 70,
+      "sourceFile": "Operation_csv_data/LOCAC/70.csv"
+    },
+    {
+      "id": "LOCAC_071",
+      "scenarioId": "LOCAC",
+      "severity": 71,
+      "sourceFile": "Operation_csv_data/LOCAC/71.csv"
+    },
+    {
+      "id": "LOCAC_072",
+      "scenarioId": "LOCAC",
+      "severity": 72,
+      "sourceFile": "Operation_csv_data/LOCAC/72.csv"
+    },
+    {
+      "id": "LOCAC_073",
+      "scenarioId": "LOCAC",
+      "severity": 73,
+      "sourceFile": "Operation_csv_data/LOCAC/73.csv"
+    },
+    {
+      "id": "LOCAC_074",
+      "scenarioId": "LOCAC",
+      "severity": 74,
+      "sourceFile": "Operation_csv_data/LOCAC/74.csv"
+    },
+    {
+      "id": "LOCAC_075",
+      "scenarioId": "LOCAC",
+      "severity": 75,
+      "sourceFile": "Operation_csv_data/LOCAC/75.csv"
+    },
+    {
+      "id": "LOCAC_076",
+      "scenarioId": "LOCAC",
+      "severity": 76,
+      "sourceFile": "Operation_csv_data/LOCAC/76.csv"
+    },
+    {
+      "id": "LOCAC_077",
+      "scenarioId": "LOCAC",
+      "severity": 77,
+      "sourceFile": "Operation_csv_data/LOCAC/77.csv"
+    },
+    {
+      "id": "LOCAC_078",
+      "scenarioId": "LOCAC",
+      "severity": 78,
+      "sourceFile": "Operation_csv_data/LOCAC/78.csv"
+    },
+    {
+      "id": "LOCAC_079",
+      "scenarioId": "LOCAC",
+      "severity": 79,
+      "sourceFile": "Operation_csv_data/LOCAC/79.csv"
+    },
+    {
+      "id": "LOCAC_080",
+      "scenarioId": "LOCAC",
+      "severity": 80,
+      "sourceFile": "Operation_csv_data/LOCAC/80.csv"
+    },
+    {
+      "id": "LOCAC_081",
+      "scenarioId": "LOCAC",
+      "severity": 81,
+      "sourceFile": "Operation_csv_data/LOCAC/81.csv"
+    },
+    {
+      "id": "LOCAC_082",
+      "scenarioId": "LOCAC",
+      "severity": 82,
+      "sourceFile": "Operation_csv_data/LOCAC/82.csv"
+    },
+    {
+      "id": "LOCAC_083",
+      "scenarioId": "LOCAC",
+      "severity": 83,
+      "sourceFile": "Operation_csv_data/LOCAC/83.csv"
+    },
+    {
+      "id": "LOCAC_084",
+      "scenarioId": "LOCAC",
+      "severity": 84,
+      "sourceFile": "Operation_csv_data/LOCAC/84.csv"
+    },
+    {
+      "id": "LOCAC_085",
+      "scenarioId": "LOCAC",
+      "severity": 85,
+      "sourceFile": "Operation_csv_data/LOCAC/85.csv"
+    },
+    {
+      "id": "LOCAC_086",
+      "scenarioId": "LOCAC",
+      "severity": 86,
+      "sourceFile": "Operation_csv_data/LOCAC/86.csv"
+    },
+    {
+      "id": "LOCAC_087",
+      "scenarioId": "LOCAC",
+      "severity": 87,
+      "sourceFile": "Operation_csv_data/LOCAC/87.csv"
+    },
+    {
+      "id": "LOCAC_088",
+      "scenarioId": "LOCAC",
+      "severity": 88,
+      "sourceFile": "Operation_csv_data/LOCAC/88.csv"
+    },
+    {
+      "id": "LOCAC_089",
+      "scenarioId": "LOCAC",
+      "severity": 89,
+      "sourceFile": "Operation_csv_data/LOCAC/89.csv"
+    },
+    {
+      "id": "LOCAC_090",
+      "scenarioId": "LOCAC",
+      "severity": 90,
+      "sourceFile": "Operation_csv_data/LOCAC/90.csv"
+    },
+    {
+      "id": "LOCAC_091",
+      "scenarioId": "LOCAC",
+      "severity": 91,
+      "sourceFile": "Operation_csv_data/LOCAC/91.csv"
+    },
+    {
+      "id": "LOCAC_092",
+      "scenarioId": "LOCAC",
+      "severity": 92,
+      "sourceFile": "Operation_csv_data/LOCAC/92.csv"
+    },
+    {
+      "id": "LOCAC_093",
+      "scenarioId": "LOCAC",
+      "severity": 93,
+      "sourceFile": "Operation_csv_data/LOCAC/93.csv"
+    },
+    {
+      "id": "LOCAC_094",
+      "scenarioId": "LOCAC",
+      "severity": 94,
+      "sourceFile": "Operation_csv_data/LOCAC/94.csv"
+    },
+    {
+      "id": "LOCAC_095",
+      "scenarioId": "LOCAC",
+      "severity": 95,
+      "sourceFile": "Operation_csv_data/LOCAC/95.csv"
+    },
+    {
+      "id": "LOCAC_096",
+      "scenarioId": "LOCAC",
+      "severity": 96,
+      "sourceFile": "Operation_csv_data/LOCAC/96.csv"
+    },
+    {
+      "id": "LOCAC_097",
+      "scenarioId": "LOCAC",
+      "severity": 97,
+      "sourceFile": "Operation_csv_data/LOCAC/97.csv"
+    },
+    {
+      "id": "LOCAC_098",
+      "scenarioId": "LOCAC",
+      "severity": 98,
+      "sourceFile": "Operation_csv_data/LOCAC/98.csv"
+    },
+    {
+      "id": "LOCAC_099",
+      "scenarioId": "LOCAC",
+      "severity": 99,
+      "sourceFile": "Operation_csv_data/LOCAC/99.csv"
+    },
+    {
+      "id": "LOCAC_100",
+      "scenarioId": "LOCAC",
+      "severity": 100,
+      "sourceFile": "Operation_csv_data/LOCAC/100.csv"
+    }
+  ],
+  "counts": {
+    "constructionPool": 99,
+    "heldout": 1,
+    "total": 100
+  },
+  "constructionPool": {
+    "count": 99,
+    "mode": "open-no-severity-holdout-except-reference"
+  },
+  "heldout": {
+    "count": 1,
+    "sampleIds": [
+      "LOCAC_050"
+    ],
+    "inBrowser": false
+  },
+  "source": {
+    "root": "Operation_csv_data",
+    "readme": "README.md",
+    "paper": "Qi et al., Scientific Data 9:766 (2022), DOI 10.1038/s41597-022-01879-1"
+  },
+  "preprocessVersion": "case1118-v1.0.0",
+  "checksums": {
+    "SCMA": "d3dda0dd89d6a9d27b484a5c3e12fc8e7722f948cf5a0b2f2994cf664db98fed"
+  },
+  "warnings": [
+    "reference sample(s) LOCAC_050 are excluded from the browser package",
+    "reference-backed retrospective case; prior data scouting prevents a strict blind claim",
+    "severity is metadata; scenarioId is the class label"
+  ]
+}

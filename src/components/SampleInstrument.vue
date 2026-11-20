@@ -97,7 +97,6 @@ function onSvgMove(e) {
         · {{ sample.values.length }} 点
       </span>
       <span v-else class="hint">未选择样本</span>
-      <span class="hint">类内参照 = 10–90 带 / IQR 带 / 中位线 · 悬停 = 切片对照</span>
     </div>
     <svg v-if="band" ref="svgEl" class="si-svg" :viewBox="`0 0 ${VB_W} ${VB_H}`" preserveAspectRatio="none" @mousemove="onSvgMove" @mouseleave="hoverT = null">
       <polygon :points="areaOf(band.p10, band.p90)" fill="#e7e6e0" />

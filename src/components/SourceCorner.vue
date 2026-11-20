@@ -111,11 +111,8 @@ function optLabel(ref) {
     </svg>
     <div class="sc-hint">
       <template v-if="kind === 'clone'">
-        拖拽 = 刷选源段 · 落点 {{ targetText }}
+        落点 {{ targetText }}
         <button class="sc-mini" @click="useRegionForTarget">落点 = 选区</button>
-      </template>
-      <template v-else>
-        整条纹理 · 先选副列「纹理」素材，强度 / 趋势窗在配方中调
       </template>
     </div>
   </div>

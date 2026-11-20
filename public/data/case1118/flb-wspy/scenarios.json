@@ -1,0 +1,23 @@
+{
+  "spec": "case1118-v1.0.0",
+  "items": [
+    {
+      "id": "FLB",
+      "name": "Feedwater Line Break",
+      "count": 99,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    },
+    {
+      "id": "RW",
+      "name": "Rod Withdrawal",
+      "count": 100,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    },
+    {
+      "id": "LR",
+      "name": "Load Rejection",
+      "count": 99,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    }
+  ]
+}

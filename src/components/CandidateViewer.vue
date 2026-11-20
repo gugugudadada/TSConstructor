@@ -59,14 +59,11 @@ function tagText(t) {
 <template>
   <div class="dev candidate-viewer">
     <div class="dev-head">
-      <b>候选结果（临时查看器）</b>
+      <b>候选结果</b>
       <span class="hint">本会话 {{ allCandidates.length }} 条</span>
-      <span class="hint" style="margin-left:auto">仅查看 · 其他检查暂不实现</span>
     </div>
 
-    <div v-if="!allCandidates.length" class="cv-empty">
-      尚无候选——先回到阶段①，在生成条点「生成候选」。
-    </div>
+    <div v-if="!allCandidates.length" class="cv-empty">（尚无候选）</div>
 
     <template v-else>
       <div class="cv-toolbar">

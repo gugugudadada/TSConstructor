@@ -47,10 +47,7 @@ const ROLES = [['base', '基源'], ['segment', '片段'], ['texture', '纹理']]
       <span class="hint dev-sub">基源 × {{ store.refs.filter((r) => r.roles.includes('base')).length }} · 片段 × {{ store.refs.filter((r) => r.roles.includes('segment')).length }} · 纹理 × {{ store.refs.filter((r) => r.roles.includes('texture')).length }}</span>
     </div>
     <div class="rk-body">
-      <div v-if="!store.refs.length" class="rk-empty">
-        素材架为空——在结构面或列表里勾选样本，用上方 <b>＋基源 / ＋片段 / ＋纹理</b> 成批加入。
-        允许并鼓励从<b>不同旧类别</b>取材（跨类参考）。
-      </div>
+      <div v-if="!store.refs.length" class="rk-empty">（空）</div>
       <div
         v-for="r in store.refs" :key="r.id" class="rk-row"
         :class="{ proto: r.sampleId === baseId, 'base-row': r.roles.includes('base') }"

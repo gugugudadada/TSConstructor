@@ -1,0 +1,11 @@
+{
+  "spec": "case1118-v1.0.0",
+  "items": [
+    {
+      "id": "LOCAC",
+      "name": "Loss of Coolant Accident (Cold Leg)",
+      "count": 99,
+      "severityDefinition": "scenario-specific severity code from NPPAD README Table 1"
+    }
+  ]
+}

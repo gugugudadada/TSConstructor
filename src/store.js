@@ -691,7 +691,10 @@ export function addComponent(key) {
   const L = store.length;
   const reg = activeRegion();
   const span = normSpan(store.activeTarget?.span) ?? (reg ? normSpan(reg.span) : [0, L - 1]);
-  const width = span ? Math.max(3, span[1] - span[0]) : (def.params.find((p) => p.key === 'width')?.def ?? 8);
+  const widthDef = def.params.find((p) => p.key === 'width');
+  let width = span ? Math.max(3, span[1] - span[0]) : (widthDef?.def ?? 8);
+  /* 创建时即按参数定义钳制（与导入 importNum 口径一致），防导出→重导入后宽度变化（审计 B-07）。 */
+  if (widthDef) width = Math.max(widthDef.min, Math.min(widthDef.max, Math.round(width)));
   const params = {};
   for (const p of def.params) {
     if (p.key === 'width') params.width = width;
@@ -914,7 +917,7 @@ export const templateValues = computed(() => workRun.value.values);
 export function variationGate() {
   if (!store.dataset) return { ok: false, msg: '数据未载入' };
   if (!primaryBaseId()) return { ok: false, msg: '先在副列素材架里指定至少一个「基源」参考样本' };
-  if (!store.steps.length) return { ok: false, msg: '配方为空——先在主列做一次编辑（组件或直接编辑）' };
+  if (!store.steps.length) return { ok: false, msg: '配方为空' };
   if (!store.steps.some((s) => s.enabled !== false)) return { ok: false, msg: '配方里的操作步全部停用——至少启用一步再生成' };
   return { ok: true, msg: '' };
 }
@@ -948,6 +951,13 @@ export function generateCandidates() {
     const run = runRecipe(baseVals, inst.steps, { sampleValues: valuesOf, noiseSeed });
     let vals = run.values;
     const tags = [...inst.tags, ...targetTagsOf(inst.steps)];
+    /* 运行时失败显式进入候选（审计 B-04 最小补丁）：保留前值仍产出，但导出可证明步骤状态。 */
+    const failedSteps = (run.stages ?? [])
+      .filter((st) => st.failed)
+      .map((st) => ({ stepId: st.id, label: st.label, reason: st.note ?? '' }));
+    if (failedSteps.length) {
+      tags.push({ opId: '__failed', kind: 'status', label: '失败步骤', parts: [failedSteps.map((f) => f.label).join(' + ')] });
+    }
     if (axes.residual > 0) {
       const donorId = tPool[Math.floor(crng() * tPool.length)] ?? baseId;
       const amt = axes.residual * (0.6 + crng() * 0.8);
@@ -965,6 +975,8 @@ export function generateCandidates() {
       noiseSeed,
       steps: inst.steps,
       tags,
+      failedSteps,
+      allStepsOk: failedSteps.length === 0,
       recipeVersion: store.recipeVersion,
       spec: RECIPE_SPEC_VERSION,
     });
@@ -1058,6 +1070,8 @@ export function exportCandidates() {
       id: c.id, baseId: c.baseId, seed: c.seed, noiseSeed: c.noiseSeed,
       values: c.values, tags: c.tags,
       steps: c.steps,
+      failedSteps: c.failedSteps ?? [],
+      allStepsOk: c.allStepsOk ?? null,
       sourceSampleIds: candidateSourceIds(c),
       sourceSeverities: [...new Set(candidateSourceIds(c).map((id) => sampleOf(id)?.severity).filter((v) => v != null))],
     })),
@@ -1095,6 +1109,8 @@ export function exportAllBatches() {
       label: c.label ?? store.target?.key ?? 'target',
       values: c.values, seed: c.seed, noiseSeed: c.noiseSeed,
       steps: c.steps, tags: c.tags,
+      failedSteps: c.failedSteps ?? [],
+      allStepsOk: c.allStepsOk ?? null,
       sourceSampleIds: candidateSourceIds(c),
       sourceSeverities: [...new Set(candidateSourceIds(c).map((id) => sampleOf(id)?.severity).filter((v) => v != null))],
       recipeVersion: c.recipeVersion, spec: c.spec,
@@ -1358,7 +1374,7 @@ export async function importRecipeFile(file) {
 /* ═══════════ 展示辅助 ═══════════ */
 
 export function recipeText() {
-  if (!store.steps.length) return '（空——从方法栏点入，或在画布上直接编辑）';
+  if (!store.steps.length) return '（空）';
   return store.steps.map((s, i) => `${i + 1}. ${stepLabel(s)}${s.enabled === false ? '（停用）' : ''}`).join(' · ');
 }
 export function sparkPoints(values, w, h, pad = 1) {

@@ -43,7 +43,7 @@ function addTextureHere() {
 
 <template>
   <div class="dev palette">
-    <div class="dev-head"><b>方法</b><span class="hint dev-sub">点击加入配方</span></div>
+    <div class="dev-head"><b>方法</b></div>
     <div class="pal-body">
       <div class="pal-fam">组件</div>
       <button
@@ -53,31 +53,30 @@ function addTextureHere() {
       >
         <span class="pal-glyph" :style="{ color: c.color }">{{ c.glyph }}</span>
         <span class="pal-name">{{ c.name }}</span>
-        <span class="pal-note">{{ c.note }}</span>
       </button>
 
       <div class="pal-sep" />
       <div class="pal-fam">编辑</div>
       <button class="pal-item" title="在选区内做时间伸缩（改变局部时序 / 持续时间）" @click="addWarpHere()">
-        <span class="pal-glyph">⇄</span><span class="pal-name">时间形变</span><span class="pal-note">区间内伸缩</span>
+        <span class="pal-glyph">⇄</span><span class="pal-name">时间形变</span>
       </button>
       <button class="pal-item" title="用选区两端点做平滑桥接，移除区间内原有形状" @click="addEraseHere()">
-        <span class="pal-glyph">⌫</span><span class="pal-name">区间擦除</span><span class="pal-note">两端平滑连接</span>
+        <span class="pal-glyph">⌫</span><span class="pal-name">区间擦除</span>
       </button>
       <button class="pal-item" title="把选区内的波形整体左右平移；羽化 0 = 完全刚体平移" @click="addShiftHere()">
-        <span class="pal-glyph">↔</span><span class="pal-name">平移</span><span class="pal-note">区间左右移动</span>
+        <span class="pal-glyph">↔</span><span class="pal-name">平移</span>
       </button>
       <button class="pal-item" title="在选区内按局部均值缩放幅值（两端余弦羽化）" @click="addScaleHere()">
-        <span class="pal-glyph">↕</span><span class="pal-name">缩放</span><span class="pal-note">幅值缩放</span>
+        <span class="pal-glyph">↕</span><span class="pal-name">缩放</span>
       </button>
 
       <div class="pal-sep" />
       <div class="pal-fam">素材</div>
       <button class="pal-item" title="从副列「片段」列表选源，把源段克隆到当前选区；在小窗拖拽可改源段" @click="addCloneHere()">
-        <span class="pal-glyph">⧉</span><span class="pal-name">克隆</span><span class="pal-note">源段 → 落点</span>
+        <span class="pal-glyph">⧉</span><span class="pal-name">克隆</span>
       </button>
       <button class="pal-item" title="从副列「纹理」列表选源，借用其高频残差注入全条" @click="addTextureHere()">
-        <span class="pal-glyph">⋯</span><span class="pal-name">纹理</span><span class="pal-note">高频残差</span>
+        <span class="pal-glyph">⋯</span><span class="pal-name">纹理</span>
       </button>
     </div>
   </div>

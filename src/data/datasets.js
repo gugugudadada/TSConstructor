@@ -30,4 +30,22 @@ export const DATASETS = [
     defaultBasis: 'pca',
     taskHint: 'LOCA 热段事故 · P/TAVG 单变量 · 构造池 severity 1–44、56–100',
   },
+  {
+    id: 'flb-wspy',
+    name: 'NPPAD · FLB/RW/LR · WSPY',
+    short: 'FLB/WSPY',
+    file: '/data/case1118/flb-wspy/manifest.json',
+    loader: 'nppad',
+    defaultBasis: 'pca',
+    taskHint: '稳压器喷淋脉冲 · FLB/RW/LR 跨场景素材 · 0–1500 s',
+  },
+  {
+    id: 'locac-scma',
+    name: 'NPPAD · LOCAC · SCMA',
+    short: 'LOCAC/SCMA',
+    file: '/data/case1118/locac-scma/manifest.json',
+    loader: 'nppad',
+    defaultBasis: 'pca',
+    taskHint: '冷段 LOCA · 环路 A 过冷度裕量 · 0–3000 s',
+  },
 ];

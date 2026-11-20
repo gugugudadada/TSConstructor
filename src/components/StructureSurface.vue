@@ -185,7 +185,7 @@ function onUp(e) {
     const i = indexOf(s.id); const p = store.basis.proj?.[i]; if (!p) continue;
     if (p.x >= xa && p.x <= xb && p.y >= ya && p.y <= yb && !store.checked.includes(s.id)) { toggleChecked(s.id); n += 1; }
   }
-  toast(n ? `框选勾选 ${n} 条（可在列表里成批加入素材架）` : '框选内没有新的素材样本');
+  toast(n ? `框选勾选 ${n} 条` : '框选内没有新的素材样本');
 }
 function onWheel(e) {
   if (!view.value) return;
@@ -238,7 +238,6 @@ watch(templatePt, () => { if (view.value) scheduleOverlay(); });
         <option value="umap">UMAP</option>
       </select>
       <span v-if="store.basisComputing" class="ss-computing">{{ store.basisComputing.method }} 计算中… {{ Math.round(store.basisComputing.pct) }}%</span>
-      <span class="hint dev-sub">点击 = 选中 · 拖拽/框选 = 批量勾选 · Shift+拖 = 平移 · 滚轮 = 缩放</span>
     </div>
     <div ref="wrapEl" class="ss-wrap">
       <canvas ref="cvEl" class="ss-canvas" @mousedown="onDown" @wheel="onWheel" @dblclick="fit()" @mouseleave="hover = null" />

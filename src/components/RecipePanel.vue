@@ -95,15 +95,11 @@ function setSrcPool(step, e) { updateStep(step.id, { source: e.target.value }); 
 <template>
   <div class="dev recipe">
     <div class="dev-head">
-      <b>配方（操作步）</b>
-      <span class="hint dev-sub">{{ store.steps.length }} 步 · 执行序 = 列表序</span>
+      <b>配方</b>
+      <span class="hint dev-sub">{{ store.steps.length }} 步</span>
       <button class="btn xs ghost" style="margin-left:auto" :disabled="!store.steps.length" @click="clearSteps()">清空</button>
     </div>
     <div class="rc-body">
-      <div v-if="!store.steps.length" class="rc-empty">
-        配方为空——在左侧「方法」点入一个方法，或在编辑画布上直接拖拽/划选区。
-        每一次操作都会编译成一条结构化操作步（可改参数、可声明可变化维度、可复现）。
-      </div>
       <div
         v-for="(s, i) in store.steps" :key="s.id" class="pl-item"
         :class="{ sel: store.selectedStepId === s.id, off: s.enabled === false }" @click="selectStep(s.id)"

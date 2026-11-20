@@ -36,7 +36,6 @@ const nppadMeta = computed(() => store.dataset?.nppad ?? null);
         <span class="pb-label">阶段</span>
         <button class="phase-btn" :class="{ on: ui.phase === 1 }" @click="ui.phase = 1">① 探索与定位</button>
         <button class="phase-btn" :class="{ on: ui.phase === 2 }" @click="ui.phase = 2">② 候选审查与检查</button>
-        <span class="pb-hint hint">{{ ui.phase === 1 ? 'D1 · 目标类别 + 跨类素材' : '占位（本阶段不实现）' }}</span>
       </div>
 
       <template v-if="ui.phase === 1">
@@ -60,7 +59,6 @@ const nppadMeta = computed(() => store.dataset?.nppad ?? null);
         <div class="srcbar4" style="display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:12px">
           <span style="color:var(--muted)">工作模板</span>
           <b v-if="baseId">基源 {{ baseId }}<span class="hint"> · 类 {{ baseCls }}</span></b>
-          <b v-else class="hint">未指定基源</b>
           <span class="hint">配方：{{ stepNames }}</span>
           <span v-if="nppadMeta" class="hint">{{ nppadMeta.scenarioId }} · {{ nppadMeta.variableName }} ({{ nppadMeta.unit }}) · {{ nppadMeta.timeMeta.start }}–{{ nppadMeta.timeMeta.end }}s</span>
           <span class="hint" style="margin-left:auto">目标：{{ store.target?.name ?? '—' }}</span>

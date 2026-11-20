@@ -38,3 +38,5 @@ artifacts/
 Thumbs.db
 .idea/
 .vscode/
+
+.*backup

@@ -12,11 +12,25 @@ export function validateVariableDoc(manifest, variablesDoc, doc, variableId) {
   if (!Array.isArray(doc.samples) || doc.samples.length !== manifest.counts.constructionPool) {
     throw new Error('NPPAD 构造池样本数不匹配');
   }
+  const heldoutIds = new Set(manifest.heldout?.sampleIds ?? []);
+  const heldoutSeverities = new Set(manifest.heldout?.severities ?? []);
+  const manifestIds = Array.isArray(manifest.samples) ? manifest.samples.map((s) => s.id) : null;
+  const knownScenarios = new Set((manifest.scenarios ?? []).map((s) => s.id));
+  if (manifest.scenarioId && manifest.scenarioId !== 'MULTI') knownScenarios.add(manifest.scenarioId);
   const seen = new Set();
-  for (const s of doc.samples) {
+  for (let i = 0; i < doc.samples.length; i++) {
+    const s = doc.samples[i];
     if (!s.id || seen.has(s.id)) throw new Error(`NPPAD 样本 ID 重复/缺失：${s.id}`);
     seen.add(s.id);
-    if (s.severity >= 45 && s.severity <= 55) throw new Error(`NPPAD held-out severity 进入浏览器包：${s.id}`);
+    if (heldoutIds.has(s.id) || heldoutSeverities.has(s.severity)) {
+      throw new Error(`NPPAD held-out 样本进入浏览器包：${s.id}`);
+    }
+    if (!Number.isInteger(s.severity)) throw new Error(`NPPAD severity 缺失或非整数：${s.id}`);
+    const match = /^([A-Z]+)_(\d{3})$/.exec(s.id);
+    if (!match || Number(match[2]) !== s.severity) throw new Error(`NPPAD 样本 ID 与 severity 不一致：${s.id}`);
+    const scenarioId = s.scenarioId ?? match[1] ?? manifest.scenarioId;
+    if (knownScenarios.size && !knownScenarios.has(scenarioId)) throw new Error(`NPPAD 未知场景标签：${s.id} / ${scenarioId}`);
+    if (manifestIds && manifestIds[i] !== s.id) throw new Error(`NPPAD 样本顺序/ID 与 manifest 不一致：${s.id}`);
     if (!Array.isArray(s.values) || s.values.length !== doc.time.length) throw new Error(`NPPAD 样本长度错误：${s.id}`);
     if (s.values.some((v) => !Number.isFinite(v))) throw new Error(`NPPAD 样本含非有限值：${s.id}`);
   }
@@ -30,18 +44,18 @@ export function buildNppadDataset(manifest, variablesDoc, doc, variableId) {
   const time = [...doc.time];
   const samples = doc.samples.map((s) => ({
     id: s.id,
-    class: manifest.scenarioId,
+    class: s.scenarioId ?? manifest.scenarioId,
     values: [...s.values],
     severity: s.severity,
+    scenarioId: s.scenarioId ?? manifest.scenarioId,
     sourceFile: s.sourceFile,
     variableId,
   }));
-  const classes = [{
-    key: manifest.scenarioId,
-    label: manifest.scenarioId,
-    count: samples.length,
-    ratio: 1,
-  }];
+  const counts = new Map();
+  for (const s of samples) counts.set(s.class, (counts.get(s.class) ?? 0) + 1);
+  const classes = [...counts.entries()]
+    .map(([key, count]) => ({ key, label: key, count, ratio: count / samples.length }))
+    .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
   return {
     name: `NPPAD · ${manifest.scenarioId} · ${variable.name} (${variable.unit})`,
     length: time.length,
@@ -51,6 +65,7 @@ export function buildNppadDataset(manifest, variablesDoc, doc, variableId) {
       datasetId: manifest.datasetId,
       scenarioId: manifest.scenarioId,
       scenarioName: manifest.scenarioName,
+      scenarios: manifest.scenarios ? manifest.scenarios.map((s) => ({ ...s })) : null,
       variableId,
       variableName: variable.name,
       unit: variable.unit,
@@ -63,6 +78,7 @@ export function buildNppadDataset(manifest, variablesDoc, doc, variableId) {
       source: { ...manifest.source },
       sampleMeta: Object.fromEntries(samples.map((s) => [s.id, {
         severity: s.severity,
+        scenarioId: s.scenarioId,
         sourceFile: s.sourceFile,
         variableId,
       }])),
